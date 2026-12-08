@@ -1,0 +1,72 @@
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #cddfd5;
+  border-radius: 1rem;
+  background: #e9f3ec;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.source-picker {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-block-end: 0.4rem;
+  padding: 0;
+  color: #34564a;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.source-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.source-option {
+  position: relative;
+}
+
+.source-option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.source-option span {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid #c3d8cc;
+  border-radius: 0.6rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.source-option input:checked + span {
+  border-color: #235e48;
+  background: #235e48;
+  color: #fff;
+}
+
+.source-option input:focus-visible + span {
+  outline: 2px solid #172d26;
+  outline-offset: 2px;
+}

@@ -18,8 +18,3 @@ section {
   border-radius: 0.75rem;
   background: #fff;
 }
-
-select {
-  font: inherit;
-  margin-inline-start: 0.5rem;
-}
