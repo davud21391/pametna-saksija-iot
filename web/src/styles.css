@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  padding: 1.5rem;
+  background: #f5f8f5;
+  color: #172d26;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 65rem;
+  margin-inline: auto;
+}
+
+section {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #d6e2dc;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+select {
+  font: inherit;
+  margin-inline-start: 0.5rem;
+}
