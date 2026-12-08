@@ -1,0 +1,154 @@
+.statistics-header,
+.periods,
+.time-labels {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.statistics-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.source-note,
+.sample-count,
+.empty {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.source-note {
+  margin: 0.25rem 0 0;
+}
+
+.sensor-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+select,
+button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.periods {
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: #245640;
+  border-color: #245640;
+  color: #fff;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+
+.sensor-summary {
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #f7f9f6;
+}
+
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.swatch {
+  width: 1rem;
+  border-top: 0.15rem solid var(--sensor-color);
+}
+
+.swatch.dashed {
+  border-top-style: dashed;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+dd {
+  margin: 0.2rem 0 0;
+  color: var(--sensor-color);
+  font-weight: 750;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend {
+  --plot-height: clamp(9rem, 25vw, 14rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.axis-labels {
+  box-sizing: border-box;
+  display: flex;
+  height: var(--plot-height);
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.axis-labels,
+.time-labels {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: var(--plot-height);
+}
+
+.time-labels {
+  justify-content: space-between;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 34rem) {
+  .time-labels span:nth-child(2) {
+    display: none;
+  }
+}
