@@ -4,10 +4,7 @@
     (deviceChange)="selectedDevice.set($event)"
   />
 
-  <section aria-labelledby="readings-heading">
-    <h2 id="readings-heading">Trenutna očitanja</h2>
-    <p>Još nema očitanja za odabrani izvor.</p>
-  </section>
+  <app-reading-cards [reading]="null" />
 
   <app-statistics />
   <app-alerts />

@@ -4,10 +4,11 @@ import { Alerts } from '../alerts/alerts';
 import type { DeviceId } from '../readings/reading';
 import { Statistics } from '../statistics/statistics';
 import { DashboardHeader } from './dashboard-header/dashboard-header';
+import { ReadingCards } from './reading-cards/reading-cards';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Alerts, DashboardHeader, Statistics],
+  imports: [Alerts, DashboardHeader, ReadingCards, Statistics],
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
