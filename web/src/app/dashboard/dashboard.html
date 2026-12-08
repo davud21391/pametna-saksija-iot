@@ -1,0 +1,23 @@
+<main>
+  <header>
+    <h1>Pametna saksija</h1>
+    <label for="device-source">Izvor očitanja</label>
+    <select
+      id="device-source"
+      #deviceSource
+      [value]="selectedDevice()"
+      (change)="selectDevice(deviceSource.value)"
+    >
+      <option value="demo">Demo podaci</option>
+      <option value="pot-01">Stvarna saksija</option>
+    </select>
+  </header>
+
+  <section aria-labelledby="readings-heading">
+    <h2 id="readings-heading">Trenutna očitanja</h2>
+    <p>Još nema očitanja za odabrani izvor.</p>
+  </section>
+
+  <app-statistics />
+  <app-alerts />
+</main>
