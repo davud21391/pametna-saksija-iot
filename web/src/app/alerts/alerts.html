@@ -8,7 +8,7 @@
         <button
           type="button"
           [attr.aria-pressed]="filter() === option.value"
-          (click)="filter.set(option.value)"
+          (click)="selectFilter(option.value)"
         >
           {{ option.label }}
         </button>
@@ -31,6 +31,12 @@
         </li>
       }
     </ul>
+    <footer class="history-footer">
+      <p role="status">Prikazano {{ visibleEvents().length }} od {{ filteredEvents().length }}</p>
+      @if (visibleEvents().length < filteredEvents().length) {
+        <button type="button" (click)="showMore()">Prikaži još</button>
+      }
+    </footer>
   } @else {
     <p class="empty">Nema događaja za odabrani filter.</p>
   }
