@@ -1,0 +1,28 @@
+@let current = reading();
+@let updatedAt = lastUpdated();
+
+<section
+  class="reading-status"
+  [class.warning]="current && (isStale() || current.needsWater)"
+  aria-labelledby="reading-status-heading"
+>
+  <h2 id="reading-status-heading">Stanje biljke</h2>
+
+  <p class="status-message" aria-live="polite">
+    @if (!current) {
+      Čekamo prvo očitanje.
+    } @else if (isStale()) {
+      Nema svježih podataka.
+    } @else if (current.needsWater) {
+      Zalij biljku.
+    } @else {
+      Zemlja je dovoljno vlažna.
+    }
+  </p>
+
+  @if (updatedAt) {
+    <p class="reading-time">
+      Zadnje očitanje <time [attr.datetime]="updatedAt.iso">{{ updatedAt.label }}</time>
+    </p>
+  }
+</section>

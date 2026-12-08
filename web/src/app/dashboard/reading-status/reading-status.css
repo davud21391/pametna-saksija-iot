@@ -1,0 +1,30 @@
+.reading-status {
+  border-color: #cddfd5;
+  background: #e9f3ec;
+}
+
+.warning {
+  border-color: #e9cf9a;
+  background: #fff2db;
+  color: #603e16;
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.status-message {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 700;
+}
+
+.reading-time {
+  margin: 0.55rem 0 0;
+  font-size: 0.875rem;
+}
+
+time {
+  font-variant-numeric: tabular-nums;
+}
