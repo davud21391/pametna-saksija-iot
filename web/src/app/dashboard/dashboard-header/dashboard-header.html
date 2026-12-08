@@ -1,0 +1,29 @@
+<header class="dashboard-header">
+  <h1>Pametna saksija</h1>
+
+  <fieldset class="source-picker">
+    <legend>Izvor očitanja</legend>
+    <div class="source-options">
+      <label class="source-option">
+        <input
+          type="radio"
+          name="device-source"
+          value="demo"
+          [checked]="selectedDevice() === 'demo'"
+          (change)="deviceChange.emit('demo')"
+        />
+        <span>Demo podaci</span>
+      </label>
+      <label class="source-option">
+        <input
+          type="radio"
+          name="device-source"
+          value="pot-01"
+          [checked]="selectedDevice() === 'pot-01'"
+          (change)="deviceChange.emit('pot-01')"
+        />
+        <span>Stvarna saksija</span>
+      </label>
+    </div>
+  </fieldset>
+</header>
