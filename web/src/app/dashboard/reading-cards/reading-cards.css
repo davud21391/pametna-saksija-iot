@@ -32,10 +32,6 @@ h2 {
   border-color: #dfe2eb;
 }
 
-dt {
-  font-weight: 600;
-}
-
 dd {
   margin: 0.5rem 0 0;
   font-size: clamp(1.35rem, 3vw, 1.85rem);
@@ -49,10 +45,58 @@ strong {
   color: #50645c;
 }
 
-meter {
-  display: block;
-  inline-size: 100%;
+dt {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.moisture {
+  --sensor-accent: #176b63;
+  --sensor-icon: #dbefe9;
+}
+
+.light {
+  --sensor-accent: #815613;
+  --sensor-icon: #f8eac7;
+}
+
+.led {
+  --sensor-accent: #554a80;
+  --sensor-icon: #e7e4f2;
+}
+
+.sensor-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: var(--sensor-icon);
+  color: var(--sensor-accent);
+}
+
+.meter {
+  height: 0.35rem;
+  overflow: hidden;
   margin-block-start: 0.65rem;
+  border-radius: 1rem;
+  background: #172d261c;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sensor-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meter span {
+    transition: width 450ms ease-out;
+  }
 }
 
 @media (max-width: 42rem) {

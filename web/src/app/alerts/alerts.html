@@ -1,4 +1,37 @@
 <section aria-labelledby="alerts-heading">
-  <h2 id="alerts-heading">Promjene stanja</h2>
-  <p>Još nema zabilježenih promjena stanja.</p>
+  <header>
+    <h2 id="alerts-heading">
+      <span class="ui-icon icon-clock" aria-hidden="true"></span>Historija LED diode
+    </h2>
+    <div class="filters" role="group" aria-label="Filtriraj događaje">
+      @for (option of filters; track option.value) {
+        <button
+          type="button"
+          [attr.aria-pressed]="filter() === option.value"
+          (click)="filter.set(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (visibleEvents().length) {
+    <ul>
+      @for (event of visibleEvents(); track event.id) {
+        <li>
+          <span class="event-dot" [class.on]="event.ledOn" aria-hidden="true"></span>
+          <div>
+            <strong>{{ event.ledOn ? 'Uključena' : 'Isključena' }}</strong>
+            <span>{{ event.source === 'automatic' ? 'Automatski' : 'Ručno' }}</span>
+          </div>
+          <time [attr.datetime]="event.timestamp | date: 'yyyy-MM-ddTHH:mm:ssZZZZZ'">
+            {{ event.timestamp | date: 'HH:mm:ss' }}
+          </time>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">Nema događaja za odabrani filter.</p>
+  }
 </section>

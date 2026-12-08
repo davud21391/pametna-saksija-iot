@@ -1,8 +1,15 @@
+:root {
+  --ink: #18362b;
+  --muted: #50655d;
+  --border: #d5e2da;
+  color-scheme: light;
+}
+
 body {
   margin: 0;
-  padding: 1.5rem;
-  background: #f5f8f5;
-  color: #172d26;
+  padding: clamp(0.85rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at top, #e8f2e9, #f7f9f5 70%);
+  color: var(--ink);
   font-family: system-ui, sans-serif;
 }
 
@@ -13,8 +20,90 @@ main {
 
 section {
   margin-block: 1rem;
-  padding: 1rem;
-  border: 1px solid #d6e2dc;
-  border-radius: 0.75rem;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
   background: #fff;
+  box-shadow: 0 6px 24px #203d2210;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid #245640;
+  outline-offset: 2px;
+}
+
+app-alerts section {
+  margin: 0;
+}
+
+.ui-icon {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 1.1em;
+  height: 1.1em;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.icon-leaf::before {
+  content: '';
+  width: 0.8em;
+  height: 0.55em;
+  border-radius: 0.7em 0.06em;
+  background: currentColor;
+  transform: rotate(-25deg);
+}
+
+.icon-drop::before {
+  content: '';
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 70% 5% 70% 70%;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+
+.icon-sun::before {
+  content: '☀';
+}
+
+.icon-bulb::before,
+.icon-clock::before {
+  content: '';
+  box-sizing: border-box;
+  width: 0.78em;
+  height: 0.78em;
+  border: 0.1em solid currentColor;
+  border-radius: 50%;
+}
+
+.icon-bulb::before {
+  align-self: start;
+  border-radius: 50% 50% 36% 36%;
+}
+
+.icon-bulb::after {
+  position: absolute;
+  bottom: 0.1em;
+  width: 0.38em;
+  height: 0.1em;
+  border-radius: 1em;
+  background: currentColor;
+  content: '';
+}
+
+.icon-clock::after {
+  position: absolute;
+  width: 0.22em;
+  height: 0.27em;
+  border-bottom: 0.09em solid currentColor;
+  border-left: 0.09em solid currentColor;
+  transform: translate(0.07em, -0.06em);
+  content: '';
 }
