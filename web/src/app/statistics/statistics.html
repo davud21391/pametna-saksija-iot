@@ -1,4 +1,79 @@
 <section aria-labelledby="statistics-heading">
-  <h2 id="statistics-heading">Statistika</h2>
-  <p>Grafikon i statistika prikazat će se kada stignu očitanja.</p>
+  <header class="statistics-header">
+    <div>
+      <h2 id="statistics-heading">Statistika</h2>
+      @if (isDemo()) {
+        <p class="source-note">Simulirana historija očitanja</p>
+      }
+    </div>
+    <label class="sensor-filter">
+      Senzor
+      <select #sensorSelect [value]="sensor()" (change)="selectSensor(sensorSelect.value)">
+        <option value="both">Oba senzora</option>
+        <option value="moisturePct">Vlažnost zemlje</option>
+        <option value="lightPct">Okolno svjetlo</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="periods" role="group" aria-label="Period očitanja">
+    @for (option of periods; track option.value) {
+      <button
+        type="button"
+        [attr.aria-pressed]="period() === option.value"
+        (click)="period.set(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  @if (samples().length) {
+    <p class="sample-count" role="status">Broj očitanja u periodu: {{ samples().length }}</p>
+
+    <div class="summary-grid">
+      @for (summary of summaries(); track summary.key) {
+        <article class="sensor-summary" [style.--sensor-color]="summary.color">
+          <h3>
+            <span
+              class="swatch"
+              [class.dashed]="summary.key === 'lightPct'"
+              aria-hidden="true"
+            ></span
+            >{{ summary.label }}
+          </h3>
+          <dl>
+            <div>
+              <dt>Prosjek</dt>
+              <dd>{{ summary.average }}%</dd>
+            </div>
+            <div>
+              <dt>Minimum</dt>
+              <dd>{{ summary.min }}%</dd>
+            </div>
+            <div>
+              <dt>Maksimum</dt>
+              <dd>{{ summary.max }}%</dd>
+            </div>
+          </dl>
+        </article>
+      }
+    </div>
+
+    <div class="trend">
+      <div class="axis-labels" aria-hidden="true">
+        <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+      </div>
+      <div class="plot">
+        <canvas #chart aria-label="Trend odabranih senzora u odabranom periodu" role="img"></canvas>
+        <div class="time-labels" aria-hidden="true">
+          @for (label of timeLabels(); track $index) {
+            <span>{{ label }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <p class="empty" role="status">Još nema historije očitanja za ovaj izvor.</p>
+  }
 </section>
