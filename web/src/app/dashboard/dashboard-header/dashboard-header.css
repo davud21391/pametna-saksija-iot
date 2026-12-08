@@ -5,9 +5,10 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: clamp(1rem, 4vw, 2rem);
-  border: 1px solid #cddfd5;
+  border: 1px solid #245943;
   border-radius: 1rem;
-  background: #e9f3ec;
+  background: linear-gradient(120deg, #153b2c, #245943);
+  color: #fff;
 }
 
 h1 {
@@ -26,7 +27,7 @@ h1 {
 legend {
   margin-block-end: 0.4rem;
   padding: 0;
-  color: #34564a;
+  color: #d8e9dd;
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -57,16 +58,36 @@ legend {
   border: 1px solid #c3d8cc;
   border-radius: 0.6rem;
   background: #fff;
+  color: #153b2c;
   cursor: pointer;
 }
 
 .source-option input:checked + span {
-  border-color: #235e48;
-  background: #235e48;
-  color: #fff;
+  border-color: #d7efdc;
+  background: #d7efdc;
+  color: #153b2c;
+  font-weight: 650;
 }
 
 .source-option input:focus-visible + span {
-  outline: 2px solid #172d26;
+  outline: 2px solid #fff;
   outline-offset: 2px;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid #c1e3bf60;
+  border-radius: 0.9rem;
+  background: #ffffff14;
+  color: #d8f0bc;
 }

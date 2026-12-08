@@ -6,8 +6,12 @@ import type { Reading } from '../../readings/reading';
 
 const STALE_AFTER_MS = 30_000;
 const timestampFormatter = new Intl.DateTimeFormat('bs-BA', {
-  dateStyle: 'medium',
-  timeStyle: 'medium',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
 });
 
 @Component({

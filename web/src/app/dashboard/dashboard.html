@@ -7,6 +7,24 @@
   <app-reading-status [reading]="latestReading()" />
   <app-reading-cards [reading]="latestReading()" />
 
+  <div class="device-grid">
+    <app-led-control
+      [mode]="isDemo() ? demoDevice.mode() : 'auto'"
+      [pending]="isDemo() ? demoDevice.pending() : null"
+      [connected]="isDemo()"
+      [ledOn]="latestReading()?.ledOn ?? null"
+      (modeChange)="demoDevice.requestMode($event)"
+    />
+
+    @if (isDemo()) {
+      <app-alerts [events]="demoDevice.history()" />
+    } @else {
+      <section aria-labelledby="device-history">
+        <h2 id="device-history">Historija LED diode</h2>
+        <p>Historija će biti dostupna kad povežemo ESP32.</p>
+      </section>
+    }
+  </div>
+
   <app-statistics />
-  <app-alerts />
 </main>

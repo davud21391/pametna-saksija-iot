@@ -1,0 +1,113 @@
+.led-panel {
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.led-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.bulb {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.9rem;
+  background: #edf2ed;
+  color: #49695b;
+  font-size: 1.65rem;
+}
+
+.bulb.lit {
+  background: #fff0be;
+  color: #805010;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.led-state {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-block-end: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+button {
+  flex: 1 0 auto;
+  min-height: 2.65rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #f6f8f5;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: #245640;
+  color: white;
+  border-color: #245640;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.connection-note {
+  min-height: 2.5em;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.bulb .ui-icon {
+  font-size: 1.4rem;
+}
+
+.bulb.lit {
+  box-shadow: 0 0 0.8rem #ffca514d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bulb {
+    transition: background-color 250ms ease, color 250ms ease, box-shadow 300ms ease;
+  }
+
+  .bulb.pending {
+    animation: waiting 650ms ease-in-out;
+  }
+
+  @keyframes waiting {
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
