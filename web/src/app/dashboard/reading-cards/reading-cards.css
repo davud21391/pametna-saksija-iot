@@ -1,0 +1,62 @@
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.empty-state {
+  margin: 0.45rem 0 0;
+  color: #50645c;
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 0;
+}
+
+.reading-card {
+  padding: 1rem;
+  border: 1px solid #d6e2dc;
+  border-radius: 0.75rem;
+  background: #f1f7f3;
+}
+
+.reading-card.light {
+  background: #fcf6e8;
+  border-color: #e9dbb9;
+}
+
+.reading-card.led {
+  background: #f3f4f8;
+  border-color: #dfe2eb;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+}
+
+strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.missing-value {
+  color: #50645c;
+}
+
+meter {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: 0.65rem;
+}
+
+@media (max-width: 42rem) {
+  .reading-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,45 @@
+<section aria-labelledby="readings-heading">
+  <h2 id="readings-heading">Trenutna očitanja</h2>
+  @let current = reading();
+
+  @if (!current) {
+    <p class="empty-state">Još nema očitanja za odabrani izvor.</p>
+  }
+
+  <dl class="reading-grid">
+    <div class="reading-card moisture">
+      <dt>Vlažnost zemlje</dt>
+      <dd>
+        @if (current) {
+          <strong>{{ current.moisturePct }}%</strong>
+          <meter min="0" max="100" [value]="current.moisturePct" aria-hidden="true"></meter>
+        } @else {
+          <span class="missing-value" aria-label="Nema očitanja">—</span>
+        }
+      </dd>
+    </div>
+
+    <div class="reading-card light">
+      <dt>Okolno svjetlo</dt>
+      <dd>
+        @if (current) {
+          <strong>{{ current.lightPct }}%</strong>
+          <meter min="0" max="100" [value]="current.lightPct" aria-hidden="true"></meter>
+        } @else {
+          <span class="missing-value" aria-label="Nema očitanja">—</span>
+        }
+      </dd>
+    </div>
+
+    <div class="reading-card led">
+      <dt>LED dioda</dt>
+      <dd>
+        @if (current) {
+          <strong>{{ current.ledOn ? 'Uključena' : 'Isključena' }}</strong>
+        } @else {
+          <span class="missing-value" aria-label="Nema očitanja">—</span>
+        }
+      </dd>
+    </div>
+  </dl>
+</section>
