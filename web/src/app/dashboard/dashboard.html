@@ -4,7 +4,8 @@
     (deviceChange)="selectedDevice.set($event)"
   />
 
-  <app-reading-cards [reading]="null" />
+  <app-reading-status [reading]="latestReading()" />
+  <app-reading-cards [reading]="latestReading()" />
 
   <app-statistics />
   <app-alerts />
