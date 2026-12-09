@@ -1,0 +1,104 @@
+header,
+.periods,
+.times {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+header,
+.times {
+  justify-content: space-between;
+}
+
+header,
+.periods {
+  flex-wrap: wrap;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+p,
+.times,
+.state-labels {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.current {
+  margin: 0.4rem 0 0;
+}
+
+button {
+  min-height: 2.75rem;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: #245640;
+  color: white;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.state-labels {
+  display: grid;
+  align-content: space-around;
+}
+
+.plot {
+  position: relative;
+  min-height: 4.75rem;
+  background:
+    linear-gradient(var(--border), var(--border)) 0 25% / 100% 1px no-repeat,
+    linear-gradient(var(--border), var(--border)) 0 75% / 100% 1px no-repeat,
+    #f7f9f6;
+  border-radius: 0.55rem;
+}
+
+.segment {
+  position: absolute;
+  top: 75%;
+  height: 3px;
+  min-width: 2px;
+  transform: translateY(-50%);
+  background: #53655e;
+}
+
+.segment.on {
+  top: 25%;
+  background: #16835a;
+}
+
+.transition::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 2.375rem;
+  background: #667970;
+  content: '';
+}
+
+.transition.on::before {
+  top: 0;
+  bottom: auto;
+}
+
+.times {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+}

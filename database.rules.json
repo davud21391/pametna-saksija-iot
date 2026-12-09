@@ -60,6 +60,56 @@
           "$other": {
             ".validate": false
           }
+        },
+        "history": {
+          ".read": "$device === 'demo' || $device === 'pot-01'",
+          ".indexOn": [
+            "updatedAt"
+          ],
+          "$sample": {
+            ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && newData.exists()",
+            ".validate": "newData.hasChildren(['moisturePct', 'lightPct', 'needsWater', 'ledOn', 'updatedAt'])",
+            "moisturePct": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "lightPct": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "needsWater": {
+              ".validate": "newData.isBoolean()"
+            },
+            "ledOn": {
+              ".validate": "newData.isBoolean()"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "ledHistory": {
+          ".read": "$device === 'demo' || $device === 'pot-01'",
+          ".indexOn": [
+            "ledOn"
+          ],
+          "$event": {
+            ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['ledOn', 'source', 'timestamp'])",
+            "ledOn": {
+              ".validate": "newData.isBoolean()"
+            },
+            "source": {
+              ".validate": "newData.val() === 'automatic' || newData.val() === 'manual'"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     }

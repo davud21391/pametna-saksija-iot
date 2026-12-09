@@ -5,20 +5,6 @@
   gap: 1rem;
 }
 
-.device-grid > section {
-  margin: 0;
-}
-
-.device-grid > section h2 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.device-grid > section p {
-  margin-bottom: 0;
-  color: var(--muted);
-}
-
 @media (max-width: 46rem) {
   .device-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -2,7 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { deleteApp, initializeApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { get, getDatabase, onValue, ref, serverTimestamp, set, update } from 'firebase/database';
+import { get, getDatabase, onValue, push, ref, serverTimestamp, update } from 'firebase/database';
+
+const SIMULATOR_UID = 'I5QPLuQCtthuLKEolY8rOdsSvit2';
 
 const { SIM_EMAIL: email, SIM_PASSWORD: password } = process.env;
 if (!email || !password) {
@@ -23,35 +25,54 @@ const samples = [
 ];
 
 try {
-  await signInWithEmailAndPassword(getAuth(app), email, password);
+  const { user } = await signInWithEmailAndPassword(getAuth(app), email, password);
+  if (user.uid !== SIMULATOR_UID) {
+    throw new Error('SIM_EMAIL i SIM_PASSWORD moraju pripadati nalogu simulatora, ne vlasniku.');
+  }
   const database = getDatabase(app);
   const device = ref(database, 'devices/demo');
   const latest = ref(database, 'devices/demo/latest');
+  const history = ref(database, 'devices/demo/history');
+  const ledHistory = ref(database, 'devices/demo/ledHistory');
   const commandRef = ref(database, 'devices/demo/ledCommand');
   const stateRef = ref(database, 'devices/demo/ledState');
   let state = (await get(stateRef)).val();
+  let previousLed = state?.ledOn ?? (await get(latest)).val()?.ledOn;
   if (process.argv.includes('--once')) {
-    await publish(samples[0]);
+    await publish(samples[0], null, true);
   } else {
     await runDevice();
   }
 
-  async function publish(sample, command = null) {
+  async function publish(sample, command, saveSample) {
     const mode = command?.mode ?? state?.mode ?? 'auto';
     const ledOn = mode === 'auto' ? sample.ledOn : mode === 'on';
     const reading = { ...sample, ledOn, updatedAt: serverTimestamp() };
 
+    const changes = { latest: reading };
     if (command || state) {
-      const nextState = {
+      changes.ledState = {
         appliedCommandId: command?.id ?? state.appliedCommandId,
         mode,
         ledOn,
       };
-      await update(device, { latest: reading, ledState: nextState });
-      state = nextState;
-    } else {
-      await set(latest, reading);
     }
+
+    if (saveSample) {
+      changes[`history/${push(history).key}`] = reading;
+    }
+
+    if (typeof previousLed === 'boolean' && previousLed !== ledOn) {
+      changes[`ledHistory/${push(ledHistory).key}`] = {
+        ledOn,
+        source: mode === 'auto' ? 'automatic' : 'manual',
+        timestamp: serverTimestamp(),
+      };
+    }
+
+    await update(device, changes);
+    state = changes.ledState ?? state;
+    previousLed = ledOn;
 
     if (command) {
       console.log('Potvrđena LED komanda:', mode, ledOn);
@@ -77,7 +98,7 @@ try {
 
       if (isNewCommand || tick % 5 === 0) {
         if (tick > 0 && tick % 5 === 0) index = (index + 1) % samples.length;
-        await publish(samples[index], isNewCommand ? command : null);
+        await publish(samples[index], isNewCommand ? command : null, tick % 30 === 0);
       }
 
       tick++;

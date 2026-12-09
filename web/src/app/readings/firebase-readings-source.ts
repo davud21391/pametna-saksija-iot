@@ -10,7 +10,7 @@ function isPercentage(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 }
 
-function isReading(value: unknown): value is Reading {
+export function isReading(value: unknown): value is Reading {
   if (!value || typeof value !== 'object') return false;
 
   const reading = value as Partial<Reading>;

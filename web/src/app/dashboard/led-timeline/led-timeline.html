@@ -1,0 +1,65 @@
+<section aria-labelledby="led-timeline-heading">
+  <header>
+    <div>
+      <h2 id="led-timeline-heading">Vremenska linija LED diode</h2>
+      @if (ledOn() !== null) {
+        <p class="current" aria-live="polite">
+          Zadnje stanje: <strong>{{ ledOn() ? 'Uključena' : 'Isključena' }}</strong>
+          @if (timeline().latest; as latest) {
+            <span> · Posljednja promjena u {{ latest.timestamp | date: 'HH:mm:ss' }}</span>
+          }
+        </p>
+      }
+    </div>
+    <div class="periods" role="group" aria-label="Period LED stanja">
+      @for (option of periods; track option.minutes) {
+        <button
+          type="button"
+          [attr.aria-pressed]="period() === option.minutes"
+          (click)="period.set(option.minutes)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (result().status === 'loading') {
+    <p role="status">Učitavam LED događaje…</p>
+  } @else if (result().status === 'error') {
+    <p role="alert">LED vremenska linija trenutno nije dostupna.</p>
+  } @else if (timeline().segments.length) {
+    <div
+      class="timeline"
+      role="img"
+      aria-label="Promjene LED diode kroz vrijeme; gornji red je uključena, donji isključena"
+    >
+      <div class="state-labels" aria-hidden="true">
+        <span>Uključena</span>
+        <span>Isključena</span>
+      </div>
+      <div class="plot" aria-hidden="true">
+        @for (segment of timeline().segments; track segment.id) {
+          <span
+            class="segment"
+            [class.on]="segment.ledOn"
+            [class.transition]="segment.transition"
+            [style.left.%]="segment.left"
+            [style.width.%]="segment.width"
+            [title]="
+              (segment.ledOn ? 'Uključena u ' : 'Isključena u ') +
+              (segment.timestamp | date: 'HH:mm:ss')
+            "
+          >
+          </span>
+        }
+      </div>
+      <div class="times" aria-hidden="true">
+        <time>{{ timeline().start | date: 'dd.MM. HH:mm' }}</time>
+        <time>{{ timeline().end | date: 'dd.MM. HH:mm' }}</time>
+      </div>
+    </div>
+  } @else {
+    <p role="status">Nema zabilježene promjene. Uključi ili isključi LED da započne prikaz.</p>
+  }
+</section>
