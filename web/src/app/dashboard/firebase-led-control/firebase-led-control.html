@@ -1,0 +1,32 @@
+<app-led-control
+  [mode]="mode()"
+  [pending]="isDemo() ? pending() : null"
+  [connected]="canControl()"
+  [ledOn]="ledOn()"
+  [unavailableNote]="unavailableNote()"
+  (modeChange)="requestMode($event)"
+/>
+
+@if (isDemo() && authReady()) {
+  <div class="owner-access">
+    @if (isOwner()) {
+      <button type="button" (click)="logout()">Odjavi se</button>
+    } @else {
+      <form
+        #loginForm
+        (submit)="$event.preventDefault(); login(email.value, password.value); loginForm.reset()"
+      >
+        <label>
+          Email vlasnika
+          <input #email type="email" autocomplete="username" required />
+        </label>
+        <label>
+          Lozinka
+          <input #password type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" [disabled]="signingIn()">Prijavi se</button>
+      </form>
+    }
+    <p role="status">{{ message() }}</p>
+  </div>
+}

@@ -1,0 +1,9 @@
+{
+  "apiKey": "AIzaSyAoBKUax6dOozHnz2WAvV51__bG5u49qrE",
+  "authDomain": "pametna-saksija-iot.firebaseapp.com",
+  "databaseURL": "https://pametna-saksija-iot-default-rtdb.europe-west1.firebasedatabase.app",
+  "projectId": "pametna-saksija-iot",
+  "storageBucket": "pametna-saksija-iot.firebasestorage.app",
+  "messagingSenderId": "841989096149",
+  "appId": "1:841989096149:web:bab29001406d114a7a985c"
+}

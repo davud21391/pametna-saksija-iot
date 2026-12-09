@@ -1,8 +1,8 @@
+import { toSignal } from '@angular/core/rxjs-interop';
+import { interval, map } from 'rxjs';
 import { Component, computed, effect, input, signal, viewChild, ElementRef } from '@angular/core';
 import type { Reading } from '../readings/reading';
 
-type SensorKey = 'moisturePct' | 'lightPct';
-type SensorFilter = SensorKey | 'both';
 type Period = 'recent' | '1h' | '6h' | '24h';
 
 const HOUR = 60 * 60_000;
@@ -14,11 +14,6 @@ const PERIODS = [
 ] as const;
 
 const PERIOD_HOURS = { '1h': 1, '6h': 6, '24h': 24 } as const;
-const SENSORS = [
-  { key: 'moisturePct', label: 'Vlažnost zemlje', color: '#16796b' },
-  { key: 'lightPct', label: 'Okolno svjetlo', color: '#aa6516' },
-] as const;
-
 const timeFormatter = new Intl.DateTimeFormat('bs-BA', {
   day: '2-digit',
   month: '2-digit',
@@ -34,10 +29,13 @@ const timeFormatter = new Intl.DateTimeFormat('bs-BA', {
 export class Statistics {
   readonly readings = input.required<readonly Reading[]>();
   readonly isDemo = input(false);
+  readonly status = input<'loading' | 'ready' | 'error'>('ready');
+  private readonly now = toSignal(interval(60_000).pipe(map(() => Date.now())), {
+    initialValue: Date.now(),
+  });
 
   protected readonly periods = PERIODS;
   protected readonly period = signal<Period>('6h');
-  protected readonly sensor = signal<SensorFilter>('both');
   private readonly chart = viewChild<ElementRef<HTMLCanvasElement>>('chart');
 
   protected readonly samples = computed(() => {
@@ -45,30 +43,19 @@ export class Statistics {
     const period = this.period();
     if (period === 'recent') return readings.slice(-20);
 
-    const latest = readings.at(-1)?.updatedAt;
-    if (latest === undefined) return [];
-
-    return readings.filter((reading) => reading.updatedAt >= latest - PERIOD_HOURS[period] * HOUR);
+    const cutoff = this.now() - PERIOD_HOURS[period] * HOUR;
+    return readings.filter((reading) => reading.updatedAt >= cutoff);
   });
 
-  protected readonly series = computed(() => {
-    const sensor = this.sensor();
-    return SENSORS.filter(({ key }) => sensor === 'both' || key === sensor);
-  });
+  protected readonly summary = computed(() => {
+    const values = this.samples().map((reading) => reading.moisturePct);
+    if (!values.length) return null;
 
-  protected readonly summaries = computed(() => {
-    const samples = this.samples();
-    if (!samples.length) return [];
-
-    return this.series().map((sensor) => {
-      const values = samples.map((reading) => reading[sensor.key]);
-      return {
-        ...sensor,
-        min: Math.min(...values),
-        max: Math.max(...values),
-        average: Math.round(values.reduce((sum, value) => sum + value, 0) / values.length),
-      };
-    });
+    return {
+      min: Math.min(...values),
+      max: Math.max(...values),
+      average: Math.round(values.reduce((sum, value) => sum + value, 0) / values.length),
+    };
   });
 
   protected readonly timeLabels = computed(() => {
@@ -84,10 +71,9 @@ export class Statistics {
     effect((onCleanup) => {
       const canvas = this.chart()?.nativeElement;
       const samples = this.samples();
-      const series = this.series();
       if (!canvas || !samples.length) return;
 
-      const redraw = () => this.drawChart(canvas, samples, series);
+      const redraw = () => this.drawChart(canvas, samples);
       const observer = new ResizeObserver(redraw);
       observer.observe(canvas);
       redraw();
@@ -95,17 +81,7 @@ export class Statistics {
     });
   }
 
-  protected selectSensor(value: string): void {
-    if (value === 'both' || value === 'moisturePct' || value === 'lightPct') {
-      this.sensor.set(value);
-    }
-  }
-
-  private drawChart(
-    canvas: HTMLCanvasElement,
-    samples: readonly Reading[],
-    series: readonly (typeof SENSORS)[number][],
-  ): void {
+  private drawChart(canvas: HTMLCanvasElement, samples: readonly Reading[]): void {
     const { width, height } = canvas.getBoundingClientRect();
     const context = canvas.getContext('2d');
     if (!context || !width || !height) return;
@@ -131,25 +107,22 @@ export class Statistics {
     }
     context.stroke();
 
-    for (const sensor of series) {
-      context.beginPath();
-      context.strokeStyle = sensor.color;
-      context.fillStyle = sensor.color;
-      context.lineWidth = 2.5;
-      context.lineJoin = 'round';
-      context.setLineDash(sensor.key === 'lightPct' ? [5, 3] : []);
+    context.beginPath();
+    context.strokeStyle = '#16796b';
+    context.fillStyle = '#16796b';
+    context.lineWidth = 2.5;
+    context.lineJoin = 'round';
 
-      if (samples.length === 1) {
-        context.arc(x(start), y(samples[0][sensor.key]), 3.5, 0, Math.PI * 2);
-        context.fill();
-        continue;
-      }
-
-      context.moveTo(x(start), y(samples[0][sensor.key]));
-      for (const reading of samples.slice(1)) {
-        context.lineTo(x(reading.updatedAt), y(reading[sensor.key]));
-      }
-      context.stroke();
+    if (samples.length === 1) {
+      context.arc(x(start), y(samples[0].moisturePct), 3.5, 0, Math.PI * 2);
+      context.fill();
+      return;
     }
+
+    context.moveTo(x(start), y(samples[0].moisturePct));
+    for (const reading of samples.slice(1)) {
+      context.lineTo(x(reading.updatedAt), y(reading.moisturePct));
+    }
+    context.stroke();
   }
 }

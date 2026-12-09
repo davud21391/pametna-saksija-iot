@@ -1,19 +1,11 @@
 <section aria-labelledby="statistics-heading">
   <header class="statistics-header">
     <div>
-      <h2 id="statistics-heading">Statistika</h2>
+      <h2 id="statistics-heading">Trend vlažnosti zemlje</h2>
       @if (isDemo()) {
-        <p class="source-note">Simulirana historija očitanja</p>
+        <p class="source-note">Očitanja simulatora spremljena u Firebaseu</p>
       }
     </div>
-    <label class="sensor-filter">
-      Senzor
-      <select #sensorSelect [value]="sensor()" (change)="selectSensor(sensorSelect.value)">
-        <option value="both">Oba senzora</option>
-        <option value="moisturePct">Vlažnost zemlje</option>
-        <option value="lightPct">Okolno svjetlo</option>
-      </select>
-    </label>
   </header>
 
   <div class="periods" role="group" aria-label="Period očitanja">
@@ -28,36 +20,28 @@
     }
   </div>
 
-  @if (samples().length) {
+  @if (status() === 'loading') {
+    <p class="empty" role="status">Učitavam historiju očitanja…</p>
+  } @else if (status() === 'error') {
+    <p class="empty" role="alert">Historija očitanja trenutno nije dostupna.</p>
+  } @else if (summary(); as stats) {
     <p class="sample-count" role="status">Broj očitanja u periodu: {{ samples().length }}</p>
 
-    <div class="summary-grid">
-      @for (summary of summaries(); track summary.key) {
-        <article class="sensor-summary" [style.--sensor-color]="summary.color">
-          <h3>
-            <span
-              class="swatch"
-              [class.dashed]="summary.key === 'lightPct'"
-              aria-hidden="true"
-            ></span
-            >{{ summary.label }}
-          </h3>
-          <dl>
-            <div>
-              <dt>Prosjek</dt>
-              <dd>{{ summary.average }}%</dd>
-            </div>
-            <div>
-              <dt>Minimum</dt>
-              <dd>{{ summary.min }}%</dd>
-            </div>
-            <div>
-              <dt>Maksimum</dt>
-              <dd>{{ summary.max }}%</dd>
-            </div>
-          </dl>
-        </article>
-      }
+    <div class="sensor-summary">
+      <dl>
+        <div>
+          <dt>Prosjek</dt>
+          <dd>{{ stats.average }}%</dd>
+        </div>
+        <div>
+          <dt>Minimum</dt>
+          <dd>{{ stats.min }}%</dd>
+        </div>
+        <div>
+          <dt>Maksimum</dt>
+          <dd>{{ stats.max }}%</dd>
+        </div>
+      </dl>
     </div>
 
     <div class="trend">
@@ -65,7 +49,7 @@
         <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
       </div>
       <div class="plot">
-        <canvas #chart aria-label="Trend odabranih senzora u odabranom periodu" role="img"></canvas>
+        <canvas #chart aria-label="Trend vlažnosti zemlje u odabranom periodu" role="img"></canvas>
         <div class="time-labels" aria-hidden="true">
           @for (label of timeLabels(); track $index) {
             <span>{{ label }}</span>
@@ -74,6 +58,6 @@
       </div>
     </div>
   } @else {
-    <p class="empty" role="status">Još nema historije očitanja za ovaj izvor.</p>
+    <p class="empty" role="status">Nema spremljenih očitanja za odabrani izvor i period.</p>
   }
 </section>

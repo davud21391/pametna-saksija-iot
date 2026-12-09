@@ -16,7 +16,11 @@
     </div>
   </header>
 
-  @if (visibleEvents().length) {
+  @if (current()?.failed) {
+    <p class="empty" role="alert">LED historija trenutno nije dostupna.</p>
+  } @else if (!current()) {
+    <p class="empty" role="status">Učitavam LED historiju…</p>
+  } @else if (visibleEvents().length) {
     <ul>
       @for (event of visibleEvents(); track event.id) {
         <li>
@@ -26,15 +30,21 @@
             <span>{{ event.source === 'automatic' ? 'Automatski' : 'Ručno' }}</span>
           </div>
           <time [attr.datetime]="event.timestamp | date: 'yyyy-MM-ddTHH:mm:ssZZZZZ'">
-            {{ event.timestamp | date: 'HH:mm:ss' }}
+            {{ event.timestamp | date: 'dd.MM.yyyy. HH:mm:ss' }}
           </time>
         </li>
       }
     </ul>
     <footer class="history-footer">
-      <p role="status">Prikazano {{ visibleEvents().length }} od {{ filteredEvents().length }}</p>
-      @if (visibleEvents().length < filteredEvents().length) {
-        <button type="button" (click)="showMore()">Prikaži još</button>
+      <p role="status">
+        @if (loadingMore()) {
+          Učitavam starije događaje…
+        } @else {
+          Prikazano događaja: {{ visibleEvents().length }}
+        }
+      </p>
+      @if (hasMore() || loadingMore()) {
+        <button type="button" [disabled]="loadingMore()" (click)="showMore()">Prikaži još</button>
       }
     </footer>
   } @else {
