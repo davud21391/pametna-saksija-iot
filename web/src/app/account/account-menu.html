@@ -1,0 +1,104 @@
+<div class="account">
+  <div class="identity" aria-live="polite">
+    <span class="role" [class.admin]="session.isAdmin()">{{ role() }}</span>
+    @if (session.user()?.email; as email) {
+      <span class="account-email">{{ email }}</span>
+    }
+  </div>
+  @if (session.ready()) {
+    @if (session.user()) {
+      <button type="button" class="header-action" [disabled]="busy()" (click)="logout()">
+        Odjavi se
+      </button>
+    } @else {
+      <button type="button" class="header-action" (click)="open()">Prijavi se</button>
+    }
+  }
+</div>
+@if (accountError()) {
+  <p class="account-error" role="alert">{{ accountError() }}</p>
+}
+
+<div class="account-announcement" role="status">
+  @if (signedIn()) {
+    <div class="success-toast">
+      <span class="feedback-mark check" aria-hidden="true"></span>
+      <span>Uspješno si prijavljen.</span>
+      <button
+        type="button"
+        class="dismiss"
+        aria-label="Zatvori obavijest"
+        (click)="dismissSuccess()"
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>
+
+<dialog
+  #dialog
+  aria-labelledby="account-title"
+  aria-describedby="account-description"
+  (close)="reset(loginForm)"
+  (cancel)="cancel($event)"
+>
+  <div class="dialog-top">
+    <span class="dialog-icon" aria-hidden="true"><span class="ui-icon icon-leaf"></span></span>
+    <button
+      type="button"
+      class="close"
+      aria-label="Zatvori prijavu"
+      [disabled]="busy()"
+      (click)="close()"
+    >
+      ×
+    </button>
+  </div>
+  <h2 id="account-title">Prijava na dashboard</h2>
+  <p id="account-description">Prijavi se svojim nalogom. Admin može upravljati LED diodom.</p>
+
+  <form #loginForm (submit)="login($event, email.value, password.value)">
+    <div class="field">
+      <label for="account-email">Email</label>
+      <input
+        #email
+        id="account-email"
+        name="email"
+        type="email"
+        autocomplete="username"
+        placeholder="ime@primjer.ba"
+        required
+        autofocus
+      />
+    </div>
+
+    <div class="field">
+      <label for="account-password">Lozinka</label>
+      <div class="password-field">
+        <input
+          #password
+          id="account-password"
+          name="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="current-password"
+          required
+        />
+        <button type="button" class="password-toggle" (click)="showPassword.set(!showPassword())">
+          {{ showPassword() ? 'Sakrij' : 'Prikaži' }}
+        </button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="form-error" role="alert">
+        <span class="feedback-mark cross" aria-hidden="true"></span>
+        <p>{{ error() }}</p>
+      </div>
+    }
+
+    <button type="submit" class="submit" [disabled]="busy()">
+      {{ busy() ? 'Prijava u toku…' : 'Prijavi se' }}
+    </button>
+  </form>
+</dialog>
