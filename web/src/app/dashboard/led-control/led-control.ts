@@ -12,6 +12,7 @@ export class LedControl {
   readonly pending = input.required<LedMode | null>();
   readonly connected = input.required<boolean>();
   readonly ledOn = input.required<boolean | null>();
+  readonly unavailableNote = input('Kontrole će biti dostupne kad povežemo ESP32.');
   readonly modeChange = output<LedMode>();
 
   protected readonly options: readonly { value: LedMode; label: string }[] = [

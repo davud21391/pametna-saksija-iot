@@ -39,7 +39,7 @@
 
   <p class="connection-note" aria-live="polite">
     @if (!connected()) {
-      Kontrole će biti dostupne kad povežemo ESP32.
+      {{ unavailableNote() }}
     } @else if (pending() !== null) {
       Čekam potvrdu demo uređaja…
     } @else {

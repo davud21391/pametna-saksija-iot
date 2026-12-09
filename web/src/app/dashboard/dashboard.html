@@ -4,26 +4,33 @@
     (deviceChange)="selectedDevice.set($event)"
   />
 
-  <app-reading-status [reading]="latestReading()" />
-  <app-reading-cards [reading]="latestReading()" />
+  @let view = readingView();
+  @let reading = view.status === 'ready' ? view.reading : null;
+
+  @if (view.status === 'loading') {
+    <section aria-label="Očitanja" role="status"><p>Učitavam očitanja iz Firebasea…</p></section>
+  } @else if (view.status === 'error') {
+    <section aria-label="Očitanja" role="alert">
+      <p>Očitanja trenutno nisu dostupna. Provjeri vezu i osvježi stranicu.</p>
+    </section>
+  } @else {
+    <app-reading-status [reading]="reading" />
+    <app-reading-cards [reading]="reading" />
+  }
 
   <div class="device-grid">
     <app-led-control
-      [mode]="isDemo() ? demoDevice.mode() : 'auto'"
-      [pending]="isDemo() ? demoDevice.pending() : null"
-      [connected]="isDemo()"
-      [ledOn]="latestReading()?.ledOn ?? null"
-      (modeChange)="demoDevice.requestMode($event)"
+      mode="auto"
+      [pending]="null"
+      [connected]="false"
+      [ledOn]="reading?.ledOn ?? null"
+      unavailableNote="Upravljanje LED diodom povezujemo u narednoj fazi."
     />
 
-    @if (isDemo()) {
-      <app-alerts [events]="demoDevice.history()" />
-    } @else {
-      <section aria-labelledby="device-history">
-        <h2 id="device-history">Historija LED diode</h2>
-        <p>Historija će biti dostupna kad povežemo ESP32.</p>
-      </section>
-    }
+    <section aria-labelledby="device-history">
+      <h2 id="device-history">Historija LED diode</h2>
+      <p>Historija će biti dostupna kad povežemo LED događaje s Firebaseom.</p>
+    </section>
   </div>
 
   <app-statistics [readings]="history()" [isDemo]="isDemo()" />
