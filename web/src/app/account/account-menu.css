@@ -1,0 +1,310 @@
+.account,
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.account {
+  flex-wrap: wrap;
+}
+
+.identity {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.role,
+.header-action {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #daeee86b;
+  border-radius: 0.65rem;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.role {
+  background: #ffffff14;
+  font-weight: 700;
+}
+
+.role.admin {
+  border-color: #d9edc1;
+  background: #d9edc1;
+  color: #254328;
+}
+
+.account-email {
+  color: #e7f5ec;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+}
+
+.header-action {
+  min-height: 2.7rem;
+  background: #ffffff1a;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(29rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid #d8e5dc;
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, #f0f7ef, #fff 48%);
+  color: var(--ink);
+  box-shadow: 0 1.4rem 4rem #09291d3d;
+}
+
+dialog::backdrop {
+  background: #142e26a8;
+}
+
+.dialog-top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.dialog-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: #dfefde;
+  color: #255d40;
+}
+
+.close,
+.password-toggle {
+  min-height: 2.75rem;
+  padding-inline: 0.55rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #eaf2eb;
+  color: #244a36;
+}
+
+.close {
+  min-width: 2.75rem;
+  font-size: 1.4rem;
+}
+
+h2 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: clamp(1.25rem, 5vw, 1.65rem);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+form,
+.field {
+  display: grid;
+}
+
+form {
+  gap: 1rem;
+  margin-top: 1.3rem;
+}
+
+.field {
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 650;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #c6d9cd;
+  border-radius: 0.65rem;
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus-visible {
+  outline: 2px solid #29724d;
+  outline-offset: 2px;
+}
+
+.password-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+}
+
+.submit {
+  min-height: 2.85rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #245640;
+  color: white;
+  font-weight: 700;
+}
+
+.account-error {
+  color: #ffe1d4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-enter 180ms ease-out;
+  }
+
+  @keyframes dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.45rem);
+    }
+  }
+}
+
+.account-announcement {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  max-inline-size: calc(100vw - 2rem);
+}
+
+.success-toast,
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid;
+  border-radius: 0.75rem;
+}
+
+.success-toast {
+  border-color: #b9dcc5;
+  background: #f0fbf3;
+  color: #1b5733;
+  font-weight: 650;
+  box-shadow: 0 0.55rem 1.4rem #16332124;
+}
+
+.form-error {
+  border-color: #f2c8c6;
+  background: #fff1f0;
+  color: #8c2525;
+}
+
+.form-error p {
+  color: inherit;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
+.feedback-mark {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.feedback-mark.check {
+  background: #267349;
+}
+
+.feedback-mark.check::before {
+  width: 0.36rem;
+  height: 0.7rem;
+  margin-top: -0.15rem;
+  border: solid currentColor;
+  border-width: 0 0.14rem 0.14rem 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.feedback-mark.cross {
+  background: #b33435;
+}
+
+.feedback-mark.cross::before,
+.feedback-mark.cross::after {
+  position: absolute;
+  width: 0.87rem;
+  height: 0.14rem;
+  border-radius: 0.15rem;
+  background: currentColor;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.feedback-mark.cross::after {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .success-toast {
+    animation: dialog-enter 220ms ease-out;
+  }
+
+  .feedback-mark.check {
+    animation: check-pop 360ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .form-error {
+    animation: error-nudge 340ms ease-out;
+  }
+
+  @keyframes check-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    65% {
+      transform: scale(1.14);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes error-nudge {
+    25% {
+      transform: translateX(-0.25rem);
+    }
+    55% {
+      transform: translateX(0.2rem);
+    }
+    80% {
+      transform: translateX(-0.1rem);
+    }
+  }
+}
