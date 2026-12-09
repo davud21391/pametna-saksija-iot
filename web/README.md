@@ -35,8 +35,7 @@ npm --prefix web run simulate
 
 The first command publishes one reading. The second publishes every ten seconds
 until stopped. Open the local dashboard and select **Demo podaci** to see the
-latest reading. Do not commit `web/.env`. Statistics still use labeled mock
-history. LED commands and persisted history are separate integration steps.
+latest reading. Do not commit `web/.env`. The simulator stores historical samples and LED transitions in Firebase.
 
 ## Firebase LED commands
 
@@ -47,3 +46,12 @@ Run `npm --prefix web run simulate`, then select **Uključi**, **Isključi** or
 Firebase Console. The command ID in `ledState.appliedCommandId` should match
 `ledCommand.id`. Stop the simulator to verify the confirmation timeout. The
 real-device controls remain disabled until an ESP32 is provisioned.
+
+## Firebase history
+
+Publish the updated rules before restarting the simulator. The simulator updates
+`latest` every ten seconds and saves a sample to `devices/demo/history` at startup
+and approximately once per minute. The one-shot command also saves a sample.
+`devices/demo/ledHistory` records real changes of the simulated LED output only.
+The dashboard subscribes to the previous 24 hours of sensor samples and reads LED
+events in batches of five. Refresh to verify both histories persist.

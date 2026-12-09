@@ -21,11 +21,14 @@
   <div class="device-grid">
     <app-firebase-led-control [isDemo]="isDemo()" [ledOn]="reading?.ledOn ?? null" />
 
-    <section aria-labelledby="device-history">
-      <h2 id="device-history">Historija LED diode</h2>
-      <p>Historija će biti dostupna kad povežemo LED događaje s Firebaseom.</p>
-    </section>
+    <app-alerts [deviceId]="selectedDevice()" />
   </div>
 
-  <app-statistics [readings]="history()" [isDemo]="isDemo()" />
+  <app-led-timeline [deviceId]="selectedDevice()" [ledOn]="reading?.ledOn ?? null" />
+
+  <app-statistics
+    [readings]="historyView().readings"
+    [status]="historyView().status"
+    [isDemo]="isDemo()"
+  />
 </main>
