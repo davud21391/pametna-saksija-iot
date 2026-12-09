@@ -26,6 +26,40 @@
           "$other": {
             ".validate": false
           }
+        },
+        "ledCommand": {
+          ".read": "$device === 'demo' && (auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' || auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2')",
+          ".write": "$device === 'demo' && auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' && newData.exists()",
+          ".validate": "newData.hasChildren(['id', 'mode', 'issuedAt'])",
+          "id": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9-]{36}$/)"
+          },
+          "mode": {
+            ".validate": "newData.val() === 'auto' || newData.val() === 'on' || newData.val() === 'off'"
+          },
+          "issuedAt": {
+            ".validate": "newData.isNumber() && newData.val() >= now - 15000 && newData.val() <= now + 3000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "ledState": {
+          ".read": "$device === 'demo'",
+          ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && newData.exists()",
+          ".validate": "newData.hasChildren(['appliedCommandId', 'mode', 'ledOn'])",
+          "appliedCommandId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9-]{36}$/)"
+          },
+          "mode": {
+            ".validate": "newData.val() === 'auto' || newData.val() === 'on' || newData.val() === 'off'"
+          },
+          "ledOn": {
+            ".validate": "newData.isBoolean() && (newData.parent().child('mode').val() === 'auto' || newData.val() === (newData.parent().child('mode').val() === 'on'))"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     }

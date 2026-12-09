@@ -7,19 +7,17 @@ import type { DeviceId, Reading } from '../readings/reading';
 import { createMockHistory } from '../statistics/mock-history';
 import { Statistics } from '../statistics/statistics';
 import { DashboardHeader } from './dashboard-header/dashboard-header';
-import { LedControl } from './led-control/led-control';
+import { FirebaseLedControl } from './firebase-led-control/firebase-led-control';
 import { ReadingCards } from './reading-cards/reading-cards';
 import { ReadingStatus } from './reading-status/reading-status';
 
-type ReadingView =
-  | { status: 'loading' | 'error' }
-  | { status: 'ready'; reading: Reading | null };
+type ReadingView = { status: 'loading' | 'error' } | { status: 'ready'; reading: Reading | null };
 
 const LOADING: ReadingView = { status: 'loading' };
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DashboardHeader, LedControl, ReadingCards, ReadingStatus, Statistics],
+  imports: [DashboardHeader, FirebaseLedControl, ReadingCards, ReadingStatus, Statistics],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

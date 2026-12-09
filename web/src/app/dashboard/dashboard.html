@@ -19,13 +19,7 @@
   }
 
   <div class="device-grid">
-    <app-led-control
-      mode="auto"
-      [pending]="null"
-      [connected]="false"
-      [ledOn]="reading?.ledOn ?? null"
-      unavailableNote="Upravljanje LED diodom povezujemo u narednoj fazi."
-    />
+    <app-firebase-led-control [isDemo]="isDemo()" [ledOn]="reading?.ledOn ?? null" />
 
     <section aria-labelledby="device-history">
       <h2 id="device-history">Historija LED diode</h2>

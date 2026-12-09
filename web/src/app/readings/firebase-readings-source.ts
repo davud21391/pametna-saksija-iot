@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
-import { initializeApp } from 'firebase/app';
 import { getDatabase, onValue, ref } from 'firebase/database';
 import { Observable } from 'rxjs';
 
-import firebaseConfig from '../../firebase-config.json';
+import { firebaseApp } from './firebase-app';
 import type { DeviceId, Reading } from './reading';
 import type { ReadingsSource } from './readings-source';
 
@@ -29,7 +28,7 @@ function isReading(value: unknown): value is Reading {
 
 @Injectable({ providedIn: 'root' })
 export class FirebaseReadingsSource implements ReadingsSource {
-  private readonly database = getDatabase(initializeApp(firebaseConfig));
+  private readonly database = getDatabase(firebaseApp);
 
   watchLatest(deviceId: DeviceId): Observable<Reading | null> {
     return new Observable((subscriber) =>
