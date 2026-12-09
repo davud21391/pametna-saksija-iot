@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { deleteApp, initializeApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { getDatabase, ref, serverTimestamp, set } from 'firebase/database';
+import { get, getDatabase, onValue, ref, serverTimestamp, set, update } from 'firebase/database';
 
 const { SIM_EMAIL: email, SIM_PASSWORD: password } = process.env;
 if (!email || !password) {
@@ -24,14 +24,65 @@ const samples = [
 
 try {
   await signInWithEmailAndPassword(getAuth(app), email, password);
-  const latest = ref(getDatabase(app), 'devices/demo/latest');
+  const database = getDatabase(app);
+  const device = ref(database, 'devices/demo');
+  const latest = ref(database, 'devices/demo/latest');
+  const commandRef = ref(database, 'devices/demo/ledCommand');
+  const stateRef = ref(database, 'devices/demo/ledState');
+  let state = (await get(stateRef)).val();
+  if (process.argv.includes('--once')) {
+    await publish(samples[0]);
+  } else {
+    await runDevice();
+  }
 
-  for (let index = 0; ; index = (index + 1) % samples.length) {
-    const sample = samples[index];
-    await set(latest, { ...sample, updatedAt: serverTimestamp() });
-    console.log('Upisano u Firebase:', sample);
-    if (process.argv.includes('--once')) break;
-    await wait(10_000);
+  async function publish(sample, command = null) {
+    const mode = command?.mode ?? state?.mode ?? 'auto';
+    const ledOn = mode === 'auto' ? sample.ledOn : mode === 'on';
+    const reading = { ...sample, ledOn, updatedAt: serverTimestamp() };
+
+    if (command || state) {
+      const nextState = {
+        appliedCommandId: command?.id ?? state.appliedCommandId,
+        mode,
+        ledOn,
+      };
+      await update(device, { latest: reading, ledState: nextState });
+      state = nextState;
+    } else {
+      await set(latest, reading);
+    }
+
+    if (command) {
+      console.log('Potvrđena LED komanda:', mode, ledOn);
+    } else {
+      console.log('Upisano u Firebase:', { ...sample, ledOn });
+    }
+  }
+
+  async function runDevice() {
+    let serverOffset = 0;
+    onValue(ref(database, '.info/serverTimeOffset'), (snapshot) => {
+      serverOffset = snapshot.val() ?? 0;
+    });
+    let tick = 0;
+    let index = 0;
+
+    for (;;) {
+      const command = (await get(commandRef)).val();
+      const isNewCommand =
+        command &&
+        command.id !== state?.appliedCommandId &&
+        Date.now() + serverOffset - command.issuedAt <= 15_000;
+
+      if (isNewCommand || tick % 5 === 0) {
+        if (tick > 0 && tick % 5 === 0) index = (index + 1) % samples.length;
+        await publish(samples[index], isNewCommand ? command : null);
+      }
+
+      tick++;
+      await wait(2_000);
+    }
   }
 } catch (error) {
   console.error('Simulator nije mogao poslati očitanje:', error.code ?? error.message);

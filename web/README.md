@@ -37,3 +37,13 @@ The first command publishes one reading. The second publishes every ten seconds
 until stopped. Open the local dashboard and select **Demo podaci** to see the
 latest reading. Do not commit `web/.env`. Statistics still use labeled mock
 history. LED commands and persisted history are separate integration steps.
+
+## Firebase LED commands
+
+Publish the updated database rules before starting the continuous simulator.
+In the dashboard, select **Demo podaci** and sign in with the owner account.
+Run `npm --prefix web run simulate`, then select **Uključi**, **Isključi** or
+**Auto**. Check `devices/demo/ledCommand` and `devices/demo/ledState` in the
+Firebase Console. The command ID in `ledState.appliedCommandId` should match
+`ledCommand.id`. Stop the simulator to verify the confirmation timeout. The
+real-device controls remain disabled until an ESP32 is provisioned.
