@@ -31,4 +31,13 @@
       </label>
     </div>
   </fieldset>
+
+  <label class="theme-picker">
+    Tema
+    <select #themeSelect [value]="theme.preference()" (change)="theme.select(themeSelect.value)">
+      <option value="auto">Auto</option>
+      <option value="light">Svijetla</option>
+      <option value="dark">Tamna</option>
+    </select>
+  </label>
 </header>

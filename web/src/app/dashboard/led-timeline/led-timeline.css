@@ -37,14 +37,14 @@ button {
   padding-inline: 0.7rem;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
 }
 
 button[aria-pressed='true'] {
-  background: #245640;
-  color: white;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .timeline {
@@ -65,7 +65,7 @@ button[aria-pressed='true'] {
   background:
     linear-gradient(var(--border), var(--border)) 0 25% / 100% 1px no-repeat,
     linear-gradient(var(--border), var(--border)) 0 75% / 100% 1px no-repeat,
-    #f7f9f6;
+    var(--surface-soft);
   border-radius: 0.55rem;
 }
 
@@ -75,12 +75,12 @@ button[aria-pressed='true'] {
   height: 3px;
   min-width: 2px;
   transform: translateY(-50%);
-  background: #53655e;
+  background: var(--led-off);
 }
 
 .segment.on {
   top: 25%;
-  background: #16835a;
+  background: var(--led-on);
 }
 
 .transition::before {
@@ -89,7 +89,7 @@ button[aria-pressed='true'] {
   left: 0;
   width: 2px;
   height: 2.375rem;
-  background: #667970;
+  background: var(--led-off);
   content: '';
 }
 

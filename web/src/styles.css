@@ -1,14 +1,52 @@
+/* Auto follows the system scheme. Explicit choices override it. */
 :root {
-  --ink: #18362b;
-  --muted: #50655d;
-  --border: #d5e2da;
+  color-scheme: light dark;
+  --ink: light-dark(#18362b, #edf5ef);
+  --muted: light-dark(#50655d, #b9cbbf);
+  --border: light-dark(#d5e2da, #40544b);
+  --page-top: light-dark(#e8f2e9, #1a352b);
+  --page-bottom: light-dark(#f7f9f5, #101d18);
+  --surface: light-dark(#fff, #1c2c25);
+  --surface-soft: light-dark(#f7f9f6, #23362d);
+  --accent: light-dark(#245640, #b4e5bd);
+  --accent-text: light-dark(#fff, #163323);
+  --focus: light-dark(#245640, #b4e5bd);
+  --selected: light-dark(#e6f1e8, #304d3c);
+  --positive-bg: light-dark(#e9f3ec, #233e30);
+  --positive-ink: light-dark(#1b5733, #c3efce);
+  --warning-bg: light-dark(#fff2db, #473621);
+  --warning-ink: light-dark(#603e16, #ffe0a5);
+  --warning-border: light-dark(#e9cf9a, #80643c);
+  --danger-bg: light-dark(#fff1f0, #482b2b);
+  --danger-ink: light-dark(#8c2525, #ffc9c5);
+  --danger-border: light-dark(#f2c8c6, #84504e);
+  --moisture-accent: light-dark(#176b63, #7ed8c5);
+  --moisture-bg: light-dark(#f1f7f3, #233a34);
+  --moisture-icon: light-dark(#dbefe9, #2d5149);
+  --light-bg: light-dark(#fcf6e8, #3b3225);
+  --light-accent: light-dark(#815613, #ffdb99);
+  --light-icon: light-dark(#f8eac7, #51412a);
+  --led-bg: light-dark(#f3f4f8, #302c40);
+  --led-accent: light-dark(#554a80, #d8cdfa);
+  --led-icon: light-dark(#e7e4f2, #473b5c);
+  --led-on: light-dark(#16835a, #7bdab0);
+  --led-off: light-dark(#53655e, #a9b9b0);
+}
+
+:root[data-theme='light'] {
   color-scheme: light;
 }
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
+  box-sizing: border-box;
+  min-height: 100dvh;
   margin: 0;
   padding: clamp(0.85rem, 4vw, 3rem);
-  background: radial-gradient(ellipse at top, #e8f2e9, #f7f9f5 70%);
+  background: radial-gradient(ellipse at top, var(--page-top), var(--page-bottom) 70%);
   color: var(--ink);
   font-family: system-ui, sans-serif;
 }
@@ -23,7 +61,7 @@ section {
   padding: clamp(0.9rem, 2vw, 1.25rem);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 6px 24px #203d2210;
 }
 
@@ -32,7 +70,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid #245640;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

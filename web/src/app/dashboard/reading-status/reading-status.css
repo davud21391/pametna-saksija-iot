@@ -1,12 +1,12 @@
 .reading-status {
-  border-color: #cddfd5;
-  background: #e9f3ec;
+  border-color: var(--border);
+  background: var(--positive-bg);
 }
 
 .warning {
-  border-color: #e9cf9a;
-  background: #fff2db;
-  color: #603e16;
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning-ink);
 }
 
 h2 {
@@ -42,5 +42,9 @@ time {
   height: 2.5rem;
   place-items: center;
   border-radius: 0.75rem;
-  background: #ffffffb8;
+  background: var(--surface);
+}
+
+.reading-time time {
+  display: inline-block;
 }
