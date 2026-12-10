@@ -86,8 +86,7 @@ dialog::backdrop {
   color: var(--positive-ink);
 }
 
-.close,
-.password-toggle {
+.close {
   min-height: 2.75rem;
   padding-inline: 0.55rem;
   border: 0;
@@ -149,9 +148,67 @@ input:focus-visible {
 }
 
 .password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-inline-end: 3.2rem;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 0.35rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.4rem;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+.password-toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+.password-eye {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.password-eye::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.7px solid currentColor;
+  border-radius: 70% 20%;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.password-eye span {
+  position: absolute;
+  width: 0.31rem;
+  height: 0.31rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.password-eye.crossed::after {
+  position: absolute;
+  width: 1.4rem;
+  height: 2px;
+  border-radius: 1rem;
+  background: currentColor;
+  box-shadow: 0 1px var(--surface);
+  transform: rotate(-45deg);
+  content: '';
 }
 
 .submit {
@@ -313,5 +370,43 @@ input:focus-visible {
 @media (max-width: 38rem) {
   input {
     font-size: max(1rem, 16px);
+  }
+}
+
+.sign-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.person-icon {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 1rem;
+  height: 1rem;
+}
+
+.person-icon::before {
+  position: absolute;
+  top: 0;
+  width: 0.32rem;
+  height: 0.32rem;
+  border: 1.3px solid currentColor;
+  border-radius: 50%;
+  content: '';
+}
+
+.person-icon::after {
+  width: 0.75rem;
+  height: 0.36rem;
+  border: 1.3px solid currentColor;
+  border-radius: 0.55rem 0.55rem 0.18rem 0.18rem;
+  content: '';
+}
+
+@media (max-width: 38rem) {
+  .guest-identity {
+    display: none;
   }
 }

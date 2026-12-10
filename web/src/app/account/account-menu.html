@@ -1,5 +1,9 @@
 <div class="account">
-  <div class="identity" aria-live="polite">
+  <div
+    class="identity"
+    [class.guest-identity]="session.ready() && !session.user()"
+    aria-live="polite"
+  >
     <span class="role" [class.admin]="session.isAdmin()">{{ role() }}</span>
     @if (session.user()?.email; as email) {
       <span class="account-email">{{ email }}</span>
@@ -11,7 +15,10 @@
         Odjavi se
       </button>
     } @else {
-      <button type="button" class="header-action" (click)="open()">Prijavi se</button>
+      <button type="button" class="header-action sign-in" aria-label="Prijavi se" (click)="open()">
+        <span class="person-icon" aria-hidden="true"></span>
+        Prijava
+      </button>
     }
   }
 </div>
@@ -84,8 +91,16 @@
           autocomplete="current-password"
           required
         />
-        <button type="button" class="password-toggle" (click)="showPassword.set(!showPassword())">
-          {{ showPassword() ? 'Sakrij' : 'Prikaži' }}
+        <button
+          type="button"
+          class="password-toggle"
+          [attr.aria-label]="showPassword() ? 'Sakrij lozinku' : 'Prikaži lozinku'"
+          [title]="showPassword() ? 'Sakrij lozinku' : 'Prikaži lozinku'"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <span class="password-eye" [class.crossed]="showPassword()" aria-hidden="true">
+            <span></span>
+          </span>
         </button>
       </div>
     </div>
