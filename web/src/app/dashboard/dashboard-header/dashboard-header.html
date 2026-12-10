@@ -1,10 +1,44 @@
 <header class="dashboard-header">
-  <div class="dashboard-brand">
-    <span class="brand-mark" aria-hidden="true"><span class="ui-icon icon-leaf"></span></span>
-    <h1>Pametna saksija</h1>
-  </div>
+  <div class="header-main">
+    <div class="dashboard-brand">
+      <span class="brand-mark" aria-hidden="true"><span class="ui-icon icon-leaf"></span></span>
+      <h1>Pametna saksija</h1>
+    </div>
 
-  <app-account-menu />
+    <div class="header-actions">
+      <app-account-menu />
+
+      <div class="theme-switch" role="group" aria-label="Tema">
+        <button
+          type="button"
+          aria-label="Svijetla tema"
+          title="Svijetla tema"
+          [attr.aria-pressed]="theme.preference() === 'light'"
+          (click)="theme.select('light')"
+        >
+          <span aria-hidden="true">☀</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Tamna tema"
+          title="Tamna tema"
+          [attr.aria-pressed]="theme.preference() === 'dark'"
+          (click)="theme.select('dark')"
+        >
+          <span aria-hidden="true">☾</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Automatska tema"
+          title="Prati temu uređaja"
+          [attr.aria-pressed]="theme.preference() === 'auto'"
+          (click)="theme.select('auto')"
+        >
+          Auto
+        </button>
+      </div>
+    </div>
+  </div>
 
   <fieldset class="source-picker">
     <legend>Izvor očitanja</legend>
@@ -31,13 +65,4 @@
       </label>
     </div>
   </fieldset>
-
-  <label class="theme-picker">
-    Tema
-    <select #themeSelect [value]="theme.preference()" (change)="theme.select(themeSelect.value)">
-      <option value="auto">Auto</option>
-      <option value="light">Svijetla</option>
-      <option value="dark">Tamna</option>
-    </select>
-  </label>
 </header>

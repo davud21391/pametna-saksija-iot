@@ -1,19 +1,89 @@
 .dashboard-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 1.5rem;
-  padding: clamp(1rem, 4vw, 2rem);
-  border: 1px solid #245943;
+  gap: 1.15rem;
+  padding: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid #356650;
   border-radius: 1rem;
   background: linear-gradient(120deg, #153b2c, #245943);
   color: #fff;
 }
 
+.header-main,
+.header-actions,
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.header-main {
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
 h1 {
   margin: 0;
-  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
   line-height: 1.1;
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid #c1e3bf60;
+  border-radius: 0.8rem;
+  background: #ffffff14;
+  color: #d8f0bc;
+}
+
+app-account-menu {
+  min-width: 0;
+}
+
+.theme-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.2rem;
+  border: 1px solid #daeee83d;
+  border-radius: 0.8rem;
+  background: #0b241c50;
+}
+
+.theme-switch button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.2rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: #e7f5ec;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-switch button span {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.theme-switch button[aria-pressed='true'] {
+  background: #d7efdc;
+  color: #153b2c;
 }
 
 .source-picker {
@@ -24,17 +94,21 @@ h1 {
 }
 
 legend {
-  margin-block-end: 0.4rem;
+  margin-block-end: 0.45rem;
   padding: 0;
-  color: #d8e9dd;
+  color: #deeee4;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .source-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid #daeee83d;
+  border-radius: 0.85rem;
+  background: #0b241c50;
 }
 
 .source-option {
@@ -52,89 +126,44 @@ legend {
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  justify-content: center;
   min-block-size: 2.75rem;
-  padding-inline: 0.8rem;
-  border: 1px solid #c3d8cc;
+  padding-inline: 0.75rem;
   border-radius: 0.6rem;
-  background: var(--surface);
-  color: var(--ink);
+  color: #f0fbf5;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 650;
   cursor: pointer;
 }
 
 .source-option input:checked + span {
-  border-color: #d7efdc;
   background: #d7efdc;
   color: #153b2c;
-  font-weight: 650;
 }
 
-.source-option input:focus-visible + span {
+.source-option input:focus-visible + span,
+.theme-switch button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
-.dashboard-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.brand-mark {
-  display: grid;
-  flex: 0 0 auto;
-  width: 2.65rem;
-  height: 2.65rem;
-  place-items: center;
-  border: 1px solid #c1e3bf60;
-  border-radius: 0.9rem;
-  background: #ffffff14;
-  color: #d8f0bc;
-}
-
-app-account-menu {
-  justify-self: end;
-  min-width: 0;
-}
-
-.theme-picker {
-  display: grid;
-  justify-self: end;
-  gap: 0.4rem;
-  color: #d8e9dd;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.theme-picker select {
-  min-height: 2.75rem;
-  min-width: 7rem;
-  padding-inline: 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-}
-
 @media (max-width: 38rem) {
-  .dashboard-header {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.85rem;
+  .header-main {
+    align-items: flex-start;
   }
 
-  app-account-menu,
-  .theme-picker {
-    justify-self: start;
+  .header-actions {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.55rem;
   }
 
   .source-options {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .source-option span {
-    justify-content: center;
-    padding-inline: 0.4rem;
-    text-align: center;
+    padding-inline: 0.3rem;
   }
 }
