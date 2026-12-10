@@ -22,15 +22,15 @@ button {
   min-height: 2.75rem;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 button[aria-pressed='true'] {
-  background: #e6f1e8;
-  border-color: #b5cfbf;
+  background: var(--selected);
+  border-color: var(--border);
 }
 
 ul {
@@ -57,11 +57,11 @@ li:last-child {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: #6c7774;
+  background: var(--led-off);
 }
 
 .event-dot.on {
-  background: #318558;
+  background: var(--led-on);
 }
 
 li div span,
@@ -87,7 +87,7 @@ h2 {
 }
 
 h2 .ui-icon {
-  color: #446b58;
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -126,6 +126,16 @@ h2 .ui-icon {
 }
 
 .history-footer button {
-  border-color: #b5cfbf;
-  background: #e6f1e8;
+  border-color: var(--border);
+  background: var(--selected);
+}
+
+@media (max-width: 28rem) {
+  li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  li time {
+    grid-column: 2;
+  }
 }

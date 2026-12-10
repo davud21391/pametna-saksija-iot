@@ -5,7 +5,7 @@ h2 {
 
 .empty-state {
   margin: 0.45rem 0 0;
-  color: #50645c;
+  color: var(--muted);
 }
 
 .reading-grid {
@@ -17,19 +17,19 @@ h2 {
 
 .reading-card {
   padding: 1rem;
-  border: 1px solid #d6e2dc;
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: #f1f7f3;
+  background: var(--moisture-bg);
 }
 
 .reading-card.light {
-  background: #fcf6e8;
-  border-color: #e9dbb9;
+  background: var(--light-bg);
+  border-color: var(--border);
 }
 
 .reading-card.led {
-  background: #f3f4f8;
-  border-color: #dfe2eb;
+  background: var(--led-bg);
+  border-color: var(--border);
 }
 
 dd {
@@ -42,7 +42,7 @@ strong {
 }
 
 .missing-value {
-  color: #50645c;
+  color: var(--muted);
 }
 
 dt {
@@ -53,18 +53,18 @@ dt {
 }
 
 .moisture {
-  --sensor-accent: #176b63;
-  --sensor-icon: #dbefe9;
+  --sensor-accent: var(--moisture-accent);
+  --sensor-icon: var(--moisture-icon);
 }
 
 .light {
-  --sensor-accent: #815613;
-  --sensor-icon: #f8eac7;
+  --sensor-accent: var(--light-accent);
+  --sensor-icon: var(--light-icon);
 }
 
 .led {
-  --sensor-accent: #554a80;
-  --sensor-icon: #e7e4f2;
+  --sensor-accent: var(--led-accent);
+  --sensor-icon: var(--led-icon);
 }
 
 .sensor-icon {
@@ -83,7 +83,7 @@ dt {
   overflow: hidden;
   margin-block-start: 0.65rem;
   border-radius: 1rem;
-  background: #172d261c;
+  background: var(--border);
 }
 
 .meter span {

@@ -32,7 +32,7 @@ button {
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
 }
@@ -48,16 +48,16 @@ button {
 }
 
 button[aria-pressed='true'] {
-  background: #245640;
-  border-color: #245640;
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sensor-summary {
   padding: 0.8rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: #f7f9f6;
+  background: var(--surface-soft);
 }
 
 dl {
@@ -74,7 +74,7 @@ dt {
 
 dd {
   margin: 0.2rem 0 0;
-  color: #16796b;
+  color: var(--moisture-accent);
   font-weight: 750;
   font-size: 1.2rem;
   font-variant-numeric: tabular-nums;

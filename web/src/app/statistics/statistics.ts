@@ -1,6 +1,16 @@
 import { toSignal } from '@angular/core/rxjs-interop';
 import { interval, map } from 'rxjs';
-import { Component, computed, effect, input, signal, viewChild, ElementRef } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  viewChild,
+  ElementRef,
+} from '@angular/core';
+import { DashboardTheme } from '../dashboard/dashboard-header/dashboard-theme';
 import type { Reading } from '../readings/reading';
 
 type Period = 'recent' | '1h' | '6h' | '24h';
@@ -30,6 +40,7 @@ export class Statistics {
   readonly readings = input.required<readonly Reading[]>();
   readonly isDemo = input(false);
   readonly status = input<'loading' | 'ready' | 'error'>('ready');
+  private readonly theme = inject(DashboardTheme);
   private readonly now = toSignal(interval(60_000).pipe(map(() => Date.now())), {
     initialValue: Date.now(),
   });
@@ -71,9 +82,10 @@ export class Statistics {
     effect((onCleanup) => {
       const canvas = this.chart()?.nativeElement;
       const samples = this.samples();
+      const dark = this.theme.dark();
       if (!canvas || !samples.length) return;
 
-      const redraw = () => this.drawChart(canvas, samples);
+      const redraw = () => this.drawChart(canvas, samples, dark);
       const observer = new ResizeObserver(redraw);
       observer.observe(canvas);
       redraw();
@@ -81,7 +93,7 @@ export class Statistics {
     });
   }
 
-  private drawChart(canvas: HTMLCanvasElement, samples: readonly Reading[]): void {
+  private drawChart(canvas: HTMLCanvasElement, samples: readonly Reading[], dark: boolean): void {
     const { width, height } = canvas.getBoundingClientRect();
     const context = canvas.getContext('2d');
     if (!context || !width || !height) return;
@@ -100,7 +112,7 @@ export class Statistics {
     const y = (value: number) => padding + (1 - value / 100) * plotHeight;
 
     context.beginPath();
-    context.strokeStyle = '#dce7df';
+    context.strokeStyle = dark ? '#40544b' : '#dce7df';
     for (const mark of [0, 25, 50, 75, 100]) {
       context.moveTo(padding, y(mark));
       context.lineTo(width - padding, y(mark));
@@ -108,8 +120,8 @@ export class Statistics {
     context.stroke();
 
     context.beginPath();
-    context.strokeStyle = '#16796b';
-    context.fillStyle = '#16796b';
+    context.strokeStyle = dark ? '#7ed8c5' : '#16796b';
+    context.fillStyle = context.strokeStyle;
     context.lineWidth = 2.5;
     context.lineJoin = 'round';
 

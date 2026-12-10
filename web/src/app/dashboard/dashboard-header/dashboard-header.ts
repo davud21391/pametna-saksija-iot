@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 
 import { AccountMenu } from '../../account/account-menu';
 import type { DeviceId } from '../../readings/reading';
+import { DashboardTheme } from './dashboard-theme';
 
 @Component({
   selector: 'app-dashboard-header',
@@ -10,6 +11,8 @@ import type { DeviceId } from '../../readings/reading';
   styleUrl: './dashboard-header.css',
 })
 export class DashboardHeader {
+  protected readonly theme = inject(DashboardTheme);
+
   readonly selectedDevice = input.required<DeviceId>();
   readonly deviceChange = output<DeviceId>();
 }
