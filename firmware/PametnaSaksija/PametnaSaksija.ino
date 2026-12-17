@@ -275,22 +275,8 @@ void publish() {
   stateDirty = reportedLed != ledOn;
 }
 
-#if __has_include("house-secrets.h")
-#include "house-secrets.h"
-#else
-#include "house-secrets.example.h"
-#endif
-#include "SmartHouse.h"
-
-bool houseSelected = false;
-
 void setup() {
   Serial.begin(115200);
-  houseSelected = smartHouse::selected();
-  if (houseSelected) {
-    smartHouse::setup();
-    return;
-  }
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
   analogReadResolution(12);
@@ -317,10 +303,6 @@ void setup() {
 }
 
 void loop() {
-  if (houseSelected) {
-    smartHouse::loop();
-    return;
-  }
   const uint32_t now = millis();
   static uint32_t lastLog = 0;
   refreshLight();
