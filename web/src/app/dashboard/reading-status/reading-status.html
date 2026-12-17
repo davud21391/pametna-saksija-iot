@@ -21,6 +21,8 @@
         Čekamo prvo očitanje.
       } @else if (isStale()) {
         Nema svježih podataka.
+      } @else if (current.needsWater === undefined) {
+        Sonda vlažnosti zemlje nije povezana.
       } @else if (current.needsWater) {
         Zalij biljku.
       } @else {

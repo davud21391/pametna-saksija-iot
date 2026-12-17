@@ -13,6 +13,8 @@ import {
 import { DashboardTheme } from '../dashboard/dashboard-header/dashboard-theme';
 import type { Reading } from '../readings/reading';
 
+type MoistureReading = Reading & { readonly moisturePct: number };
+
 type Period = 'recent' | '1h' | '6h' | '24h';
 
 const HOUR = 60 * 60_000;
@@ -50,7 +52,9 @@ export class Statistics {
   private readonly chart = viewChild<ElementRef<HTMLCanvasElement>>('chart');
 
   protected readonly samples = computed(() => {
-    const readings = [...this.readings()].sort((a, b) => a.updatedAt - b.updatedAt);
+    const readings = this.readings()
+      .filter((reading): reading is MoistureReading => reading.moisturePct !== undefined)
+      .sort((a, b) => a.updatedAt - b.updatedAt);
     const period = this.period();
     if (period === 'recent') return readings.slice(-20);
 
@@ -93,7 +97,7 @@ export class Statistics {
     });
   }
 
-  private drawChart(canvas: HTMLCanvasElement, samples: readonly Reading[], dark: boolean): void {
+  private drawChart(canvas: HTMLCanvasElement, samples: readonly MoistureReading[], dark: boolean): void {
     const { width, height } = canvas.getBoundingClientRect();
     const context = canvas.getContext('2d');
     if (!context || !width || !height) return;

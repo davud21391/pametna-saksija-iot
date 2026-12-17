@@ -6,8 +6,8 @@
       "$device": {
         "latest": {
           ".read": "$device === 'demo' || $device === 'pot-01'",
-          ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && newData.exists()",
-          ".validate": "newData.hasChildren(['moisturePct', 'lightPct', 'needsWater', 'ledOn', 'updatedAt'])",
+          ".write": "auth != null && (($device === 'demo' && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2') || ($device === 'pot-01' && auth.uid === root.child('deviceAccess/pot-01/uid').val())) && newData.exists()",
+          ".validate": "newData.hasChildren(['lightPct', 'ledOn', 'updatedAt']) && (newData.hasChild('moisturePct') === newData.hasChild('needsWater')) && ($device === 'pot-01' || newData.hasChildren(['moisturePct', 'needsWater']))",
           "moisturePct": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
           },
@@ -25,11 +25,14 @@
           },
           "$other": {
             ".validate": false
+          },
+          "isDark": {
+            ".validate": "$device === 'pot-01' && newData.isBoolean()"
           }
         },
         "ledCommand": {
-          ".read": "$device === 'demo' && (auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' || auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2')",
-          ".write": "$device === 'demo' && auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' && newData.exists()",
+          ".read": "(($device === 'demo' || $device === 'pot-01') && auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2') || (auth != null && (($device === 'demo' && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2') || ($device === 'pot-01' && auth.uid === root.child('deviceAccess/pot-01/uid').val())))",
+          ".write": "($device === 'demo' || $device === 'pot-01') && auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' && newData.exists()",
           ".validate": "newData.hasChildren(['id', 'mode', 'issuedAt'])",
           "id": {
             ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9-]{36}$/)"
@@ -45,8 +48,8 @@
           }
         },
         "ledState": {
-          ".read": "$device === 'demo'",
-          ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && newData.exists()",
+          ".read": "($device === 'demo' || $device === 'pot-01')",
+          ".write": "auth != null && (($device === 'demo' && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2') || ($device === 'pot-01' && auth.uid === root.child('deviceAccess/pot-01/uid').val())) && newData.exists()",
           ".validate": "newData.hasChildren(['appliedCommandId', 'mode', 'ledOn'])",
           "appliedCommandId": {
             ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9-]{36}$/)"
@@ -67,8 +70,8 @@
             "updatedAt"
           ],
           "$sample": {
-            ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && newData.exists()",
-            ".validate": "newData.hasChildren(['moisturePct', 'lightPct', 'needsWater', 'ledOn', 'updatedAt'])",
+            ".write": "auth != null && (($device === 'demo' && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2') || ($device === 'pot-01' && auth.uid === root.child('deviceAccess/pot-01/uid').val())) && newData.exists()",
+            ".validate": "newData.hasChildren(['lightPct', 'ledOn', 'updatedAt']) && (newData.hasChild('moisturePct') === newData.hasChild('needsWater')) && ($device === 'pot-01' || newData.hasChildren(['moisturePct', 'needsWater']))",
             "moisturePct": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
             },
@@ -86,6 +89,9 @@
             },
             "$other": {
               ".validate": false
+            },
+            "isDark": {
+              ".validate": "$device === 'pot-01' && newData.isBoolean()"
             }
           }
         },
@@ -95,7 +101,7 @@
             "ledOn"
           ],
           "$event": {
-            ".write": "$device === 'demo' && auth != null && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2' && !data.exists() && newData.exists()",
+            ".write": "auth != null && (($device === 'demo' && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2') || ($device === 'pot-01' && auth.uid === root.child('deviceAccess/pot-01/uid').val())) && (!data.exists() || ($device === 'pot-01' && data.child('ledOn').val() === newData.child('ledOn').val() && data.child('source').val() === newData.child('source').val() && data.child('timestamp').val() === newData.child('timestamp').val())) && newData.exists()",
             ".validate": "newData.hasChildren(['ledOn', 'source', 'timestamp'])",
             "ledOn": {
               ".validate": "newData.isBoolean()"
@@ -110,6 +116,15 @@
               ".validate": false
             }
           }
+        }
+      }
+    },
+    "deviceAccess": {
+      "pot-01": {
+        "uid": {
+          ".read": "auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2'",
+          ".write": "auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2'",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128 && newData.val() !== 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' && newData.val() !== 'I5QPLuQCtthuLKEolY8rOdsSvit2'"
         }
       }
     }

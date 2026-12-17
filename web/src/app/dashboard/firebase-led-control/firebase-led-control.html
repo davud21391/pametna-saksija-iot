@@ -1,12 +1,12 @@
 <app-led-control
   [mode]="mode()"
-  [pending]="isDemo() ? pending() : null"
+  [pending]="pending()"
   [connected]="canControl()"
   [ledOn]="ledOn()"
   [unavailableNote]="unavailableNote()"
   (modeChange)="requestMode($event)"
 />
 
-@if (isDemo() && message()) {
+@if (message()) {
   <p class="command-feedback" role="status">{{ message() }}</p>
 }

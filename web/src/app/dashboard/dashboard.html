@@ -19,7 +19,11 @@
   }
 
   <div class="device-grid">
-    <app-firebase-led-control [isDemo]="isDemo()" [ledOn]="reading?.ledOn ?? null" />
+    <app-firebase-led-control
+      [deviceId]="selectedDevice()"
+      [ledOn]="reading?.ledOn ?? null"
+      [updatedAt]="reading?.updatedAt ?? null"
+    />
 
     <app-alerts [deviceId]="selectedDevice()" />
   </div>

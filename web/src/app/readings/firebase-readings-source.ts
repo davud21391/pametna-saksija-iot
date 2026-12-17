@@ -15,9 +15,11 @@ export function isReading(value: unknown): value is Reading {
 
   const reading = value as Partial<Reading>;
   return (
-    isPercentage(reading.moisturePct) &&
+    (reading.moisturePct === undefined
+      ? reading.needsWater === undefined
+      : isPercentage(reading.moisturePct) && typeof reading.needsWater === 'boolean') &&
     isPercentage(reading.lightPct) &&
-    typeof reading.needsWater === 'boolean' &&
+    (reading.isDark === undefined || typeof reading.isDark === 'boolean') &&
     typeof reading.ledOn === 'boolean' &&
     typeof reading.updatedAt === 'number' &&
     Number.isFinite(reading.updatedAt) &&
