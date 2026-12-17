@@ -1,5 +1,7 @@
 # Nastavak rada na pametnoj saksiji
 
+Zajednički ESP32 sada ima režim Saksija i režim Kuća. Odspoji USB prije promjene jumpera. D23 slobodan bira Saksiju, a D23 spojen na GND bira Kuću pri sljedećem uključivanju. Sonda OKY3442 je dvokraka, pa je spoj i kalibracija opisana u uputama SPOJEVI-ESP32.md u repozitoriju Pametna kuća IoT.
+
 ## Spojevi
 
 | Komponenta | Spoj |

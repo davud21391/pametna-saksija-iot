@@ -14,6 +14,9 @@
 
 constexpr int LED_PIN = 25;
 constexpr int LIGHT_PIN = 35;
+constexpr int MOISTURE_PIN = 34;
+constexpr int MOISTURE_POWER_PIN = 32;
+constexpr int WATER_WARNING_PCT = 30;
 constexpr uint32_t COMMAND_INTERVAL = 2000;
 constexpr uint32_t READING_INTERVAL = 10000;
 constexpr uint32_t HISTORY_INTERVAL = 60000;
@@ -32,6 +35,11 @@ String mode = "auto";
 int darkAdc = -1;
 int lightAdc = -1;
 int rawLight = 0;
+int rawMoisture = 0;
+int dryAdc = -1;
+int wetAdc = -1;
+int moisturePct = 0;
+bool moistureAvailable = false;
 int lightPct = 0;
 bool calibrated = false;
 bool isDark = false;
@@ -116,10 +124,32 @@ int databaseRequest(const char *method, const String &path, const String &body, 
   return status;
 }
 
-void refreshLight() {
+int readAdc(int pin) {
+  analogRead(pin);
   uint32_t sum = 0;
-  for (int sample = 0; sample < 16; ++sample) sum += analogRead(LIGHT_PIN);
-  rawLight = sum / 16;
+  for (int sample = 0; sample < 16; ++sample) sum += analogRead(pin);
+  return sum / 16;
+}
+
+void refreshMoisture() {
+  static uint32_t lastSample = 0;
+  if (millis() - lastSample < 1500) return;
+  lastSample = millis();
+  digitalWrite(MOISTURE_POWER_PIN, HIGH);
+  delay(12);
+  rawMoisture = readAdc(MOISTURE_PIN);
+  digitalWrite(MOISTURE_POWER_PIN, LOW);
+  // An air calibration can reach zero; at that endpoint an open probe reads as dry.
+  const bool distinguishOpenProbe = dryAdc >= 100;
+  moistureAvailable = dryAdc >= 0 && wetAdc - dryAdc >= MIN_CALIBRATION_SPAN &&
+                      (!distinguishOpenProbe || rawMoisture >= 50);
+  if (moistureAvailable) {
+    moisturePct = constrain((rawMoisture - dryAdc) * 100 / (wetAdc - dryAdc), 0, 100);
+  }
+}
+
+void refreshLight() {
+  rawLight = readAdc(LIGHT_PIN);
   calibrated = darkAdc >= 0 && lightAdc >= 0 && abs(lightAdc - darkAdc) >= MIN_CALIBRATION_SPAN;
   if (!calibrated) return;
 
@@ -153,6 +183,16 @@ void handleSerial() {
       lightAdc = rawLight;
       preferences.putInt("light", lightAdc);
       Serial.printf("Saved light ADC: %d\n", lightAdc);
+    } else if (line == "dry" || line == "wet") {
+      if (line == "wet" && rawMoisture < 100) {
+        Serial.println("Moisture calibration: check the probe and GPIO34.");
+      } else {
+        if (line == "dry") dryAdc = rawMoisture;
+        else wetAdc = rawMoisture;
+        preferences.putInt(line.c_str(), rawMoisture);
+        stateDirty = true;
+        Serial.printf("Saved %s soil ADC: %d\n", line.c_str(), rawMoisture);
+      }
     } else if (!CLOUD_ENABLED && validMode(line)) {
       mode = line;
     }
@@ -201,6 +241,10 @@ void publish() {
   JsonObject latest = changes["latest"].to<JsonObject>();
   latest["lightPct"] = lightPct;
   latest["isDark"] = isDark;
+  if (moistureAvailable) {
+    latest["moisturePct"] = moisturePct;
+    latest["needsWater"] = moisturePct <= WATER_WARNING_PCT;
+  }
   latest["ledOn"] = ledOn;
   latest["updatedAt"][".sv"] = "timestamp";
   if (saveHistory) {
@@ -231,14 +275,32 @@ void publish() {
   stateDirty = reportedLed != ledOn;
 }
 
+#if __has_include("house-secrets.h")
+#include "house-secrets.h"
+#else
+#include "house-secrets.example.h"
+#endif
+#include "SmartHouse.h"
+
+bool houseSelected = false;
+
 void setup() {
   Serial.begin(115200);
+  houseSelected = smartHouse::selected();
+  if (houseSelected) {
+    smartHouse::setup();
+    return;
+  }
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
   analogReadResolution(12);
+  digitalWrite(MOISTURE_POWER_PIN, LOW);
+  pinMode(MOISTURE_POWER_PIN, OUTPUT);
   preferences.begin("smart-planter", false);
   darkAdc = preferences.getInt("dark", -1);
   lightAdc = preferences.getInt("light", -1);
+  dryAdc = preferences.getInt("dry", -1);
+  wetAdc = preferences.getInt("wet", -1);
   if (CLOUD_ENABLED) {
     const String saved = preferences.getString("command", "");
     if (saved.length() > 36 && validMode(saved.substring(36))) {
@@ -255,9 +317,14 @@ void setup() {
 }
 
 void loop() {
+  if (houseSelected) {
+    smartHouse::loop();
+    return;
+  }
   const uint32_t now = millis();
   static uint32_t lastLog = 0;
   refreshLight();
+  refreshMoisture();
   handleSerial();
   applyLed();
   if (now - lastLog >= 500) {
@@ -265,6 +332,8 @@ void loop() {
     Serial.printf("LDR %d darkADC %d lightADC %d pct %d dark %d LED %d mode %s calibrated %d\n",
                   rawLight, darkAdc, lightAdc, calibrated ? lightPct : -1, isDark, ledOn,
                   mode.c_str(), calibrated);
+    Serial.printf("Moisture ADC %d dry %d wet %d pct %d\n", rawMoisture, dryAdc, wetAdc,
+                  moistureAvailable ? moisturePct : -1);
   }
 
   if (CLOUD_ENABLED && calibrated && WiFi.status() == WL_CONNECTED &&

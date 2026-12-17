@@ -9,3 +9,5 @@ dist/
 secrets.h
 *debug.log
 /output/pdf/
+
+house-secrets.h
