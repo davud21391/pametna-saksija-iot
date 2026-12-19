@@ -6,9 +6,9 @@ import { BLINK_FAST_COUNT, BLINK_SLOW_COUNT } from './blink.config';
 @Component({
   selector: 'app-blink-control',
   template: `
-    <section aria-label="Dodatna LED">
+    <section aria-label="SOS svjetlo">
       <button type="button" [disabled]="!allowed() || !connected() || pending()" (click)="blink()">
-        Pokreni treptanje LED
+        Pokreni SOS svjetlo
       </button>
       <p role="status">{{ status() }}</p>
     </section>
@@ -66,7 +66,7 @@ export class BlinkControl {
     };
     const timer = setTimeout(() => finish('ESP32 nije potvrdio treptanje. Provjeri skicu i Wi-Fi.'), 45_000);
     const stopResult = onValue(child(request, 'result'), (snapshot) => {
-      if (typeof snapshot.child('finishedAt').val() === 'number') finish(`Završeno: ${fast} brzo, ${slow} sporo.`);
+      if (typeof snapshot.child('finishedAt').val() === 'number') finish(`Završeno SOS treptanje.`);
     }, () => finish('Potvrda nije dostupna. Provjeri Firebase pravila.'));
     const cleanup = () => {
       clearTimeout(timer);

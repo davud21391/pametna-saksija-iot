@@ -19,6 +19,8 @@ class BlinkPattern {
     }
   }
 
+  bool active() const { return running_ && !finished_.load(std::memory_order_acquire); }
+
   template <typename Database>
   void poll(int64_t epochMs, Database database) {
     const uint32_t now = millis();
@@ -84,6 +86,8 @@ class BlinkPattern {
       blink.flash(blink.fast_, FAST_MS);
       if (blink.fast_ && blink.slow_) vTaskDelay(pdMS_TO_TICKS(GROUP_PAUSE_MS));
       blink.flash(blink.slow_, SLOW_MS);
+      if (blink.fast_ && blink.slow_) vTaskDelay(pdMS_TO_TICKS(GROUP_PAUSE_MS));
+      if (blink.slow_) blink.flash(blink.fast_, FAST_MS);
       timeval time;
       gettimeofday(&time, nullptr);
       blink.finishedAt_ = int64_t(time.tv_sec) * 1000 + time.tv_usec / 1000;

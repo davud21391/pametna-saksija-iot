@@ -14,7 +14,6 @@
 #endif
 
 constexpr int LED_PIN = 25;
-constexpr int BLINK_PIN = 33;
 constexpr int LIGHT_PIN = 35;
 constexpr int MOISTURE_PIN = 34;
 constexpr int MOISTURE_POWER_PIN = 32;
@@ -166,7 +165,7 @@ void applyLed() {
   const bool next = mode == "on" || (mode == "auto" && calibrated && isDark);
   stateDirty = stateDirty || next != ledOn;
   ledOn = next;
-  digitalWrite(LED_PIN, ledOn ? HIGH : LOW);
+  if (!blink.active()) digitalWrite(LED_PIN, ledOn ? HIGH : LOW);
 }
 
 void handleSerial() {
@@ -289,7 +288,7 @@ bool blinkDatabase(const char *method, const String &path, JsonDocument &data, c
 void setup() {
   Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
-  blink.begin(BLINK_PIN, "blink-pot");
+  blink.begin(LED_PIN, "blink-pot");
   digitalWrite(LED_PIN, LOW);
   analogReadResolution(12);
   digitalWrite(MOISTURE_POWER_PIN, LOW);
