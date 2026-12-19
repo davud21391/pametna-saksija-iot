@@ -5,6 +5,7 @@
 #include <WiFiClientSecure.h>
 #include <sys/time.h>
 
+#include "BlinkPattern.h"
 #include "FirebaseRoots.h"
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -13,6 +14,7 @@
 #endif
 
 constexpr int LED_PIN = 25;
+constexpr int BLINK_PIN = 33;
 constexpr int LIGHT_PIN = 35;
 constexpr int MOISTURE_PIN = 34;
 constexpr int MOISTURE_POWER_PIN = 32;
@@ -29,6 +31,7 @@ constexpr char DEVICE_URL[] =
     "https://pametna-saksija-iot-default-rtdb.europe-west1.firebasedatabase.app/devices/pot-01";
 
 Preferences preferences;
+BlinkPattern blink;
 String idToken;
 String commandId;
 String mode = "auto";
@@ -114,8 +117,9 @@ bool authenticate() {
   return idToken.length() > 0 && tokenLifetime > 0;
 }
 
-int databaseRequest(const char *method, const String &path, const String &body, String &response) {
-  const int status = request(method, String(DEVICE_URL) + path + ".json?auth=" + idToken,
+int databaseRequest(const char *method, const String &path, const String &body, String &response,
+                    const String &query = "") {
+  const int status = request(method, String(DEVICE_URL) + path + ".json?auth=" + idToken + query,
                              body, response);
   if (status == 401) idToken = "";
   if (status < 200 || status >= 300) {
@@ -275,9 +279,17 @@ void publish() {
   stateDirty = reportedLed != ledOn;
 }
 
+bool blinkDatabase(const char *method, const String &path, JsonDocument &data, const String &query) {
+  String response;
+  const bool read = strcmp(method, "GET") == 0;
+  if (databaseRequest(method, path, read ? "" : serialize(data), response, query) != 200) return false;
+  return !read || !deserializeJson(data, response);
+}
+
 void setup() {
   Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
+  blink.begin(BLINK_PIN, "blink-pot");
   digitalWrite(LED_PIN, LOW);
   analogReadResolution(12);
   digitalWrite(MOISTURE_POWER_PIN, LOW);
@@ -318,15 +330,18 @@ void loop() {
                   moistureAvailable ? moisturePct : -1);
   }
 
-  if (CLOUD_ENABLED && calibrated && WiFi.status() == WL_CONNECTED &&
+  if (CLOUD_ENABLED && WiFi.status() == WL_CONNECTED &&
       currentEpochMs() > 1700000000000LL && now - lastCommandCheck >= COMMAND_INTERVAL) {
     lastCommandCheck = now;
     if (authenticate()) {
-      pollCommand();
-      if (stateDirty || !havePublished || now - lastReading >= READING_INTERVAL) {
-        lastReading = now;
-        publish();
+      if (calibrated) {
+        pollCommand();
+        if (stateDirty || !havePublished || now - lastReading >= READING_INTERVAL) {
+          lastReading = now;
+          publish();
+        }
       }
+      blink.poll(currentEpochMs(), blinkDatabase);
     }
   }
   delay(30);

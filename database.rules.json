@@ -4,6 +4,38 @@
     ".write": false,
     "devices": {
       "$device": {
+        "blink": {
+          "requests": {
+            ".indexOn": "issuedAt",
+            "$id": {
+              ".write": "$device === 'pot-01' && auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2' && !data.exists() && newData.exists() && !newData.hasChild('result') && $id.matches(/^[-_A-Za-z0-9]{20}$/)",
+              ".validate": "newData.hasChildren(['fast', 'slow', 'issuedAt']) && newData.child('fast').val() + newData.child('slow').val() > 0",
+              "fast": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10 && newData.val() % 1 === 0"
+              },
+              "slow": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10 && newData.val() % 1 === 0"
+              },
+              "issuedAt": {
+                ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() >= now - 30000 && newData.val() <= now + 3000)"
+              },
+              "result": {
+                ".write": "$device === 'pot-01' && auth != null && auth.uid === root.child('deviceAccess/pot-01/uid').val() && data.parent().exists() && newData.exists() && (!data.exists() || data.child('finishedAt').val() === newData.child('finishedAt').val())",
+                ".validate": "newData.hasChildren(['finishedAt'])",
+                "finishedAt": {
+                  ".validate": "newData.isNumber() && newData.val() >= newData.parent().parent().child('issuedAt').val() - 3000 && newData.val() <= now + 3000"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          ".read": "$device === 'pot-01' && ((auth != null && auth.uid === 'GJWytiHMSBcLpkErV0KhlKEi6ZM2') || (auth != null && auth.uid === root.child('deviceAccess/pot-01/uid').val()))"
+        },
         "latest": {
           ".read": "$device === 'demo' || $device === 'pot-01'",
           ".write": "auth != null && (($device === 'demo' && auth.uid === 'I5QPLuQCtthuLKEolY8rOdsSvit2') || ($device === 'pot-01' && auth.uid === root.child('deviceAccess/pot-01/uid').val())) && newData.exists()",

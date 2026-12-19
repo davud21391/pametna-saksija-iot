@@ -1,3 +1,6 @@
+import { FirebaseSession } from '../account/firebase-session';
+import { BlinkControl } from '../blink/blink-control';
+import { BLINK_ENABLED } from '../blink/blink.config';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, startWith, switchMap, timeout } from 'rxjs';
@@ -21,6 +24,7 @@ const LOADING: ReadingView = { status: 'loading' };
   selector: 'app-dashboard',
   imports: [
     Alerts,
+    BlinkControl,
     DashboardHeader,
     FirebaseLedControl,
     LedTimeline,
@@ -32,6 +36,8 @@ const LOADING: ReadingView = { status: 'loading' };
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
+  protected readonly blinkEnabled = BLINK_ENABLED;
+  protected readonly blinkSession = inject(FirebaseSession);
   private readonly historySource = inject(FirebaseHistorySource);
   private readonly readingsSource = inject(FirebaseReadingsSource);
 

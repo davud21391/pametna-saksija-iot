@@ -28,6 +28,10 @@
     <app-alerts [deviceId]="selectedDevice()" />
   </div>
 
+  @if (blinkEnabled && !isDemo()) {
+    <app-blink-control [allowed]="blinkSession.isAdmin()" />
+  }
+
   <app-led-timeline [deviceId]="selectedDevice()" [ledOn]="reading?.ledOn ?? null" />
 
   <app-statistics
